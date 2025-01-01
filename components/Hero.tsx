@@ -7,8 +7,8 @@ const hero = () => {
       <div>
         <h1 className='text-3xl font-bold'>bremsstrahlung</h1>
         <p className='text-base pt-4'>19</p>
-        <p className='text-base pt-2'>i am a second year student, into computer science and robotics.</p>
-        <p className='text-base pt-2'>want to learn everything</p>
+        <p className='text-base pt-2'>i am a first year student, into computer science and robotics.</p>
+        <p className='text-base pt-2'>love to learn (everything)</p>
         <p className='text-base pt-2'>jack of all trades</p>
       </div>
 
