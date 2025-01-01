@@ -13,6 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  icons: {
+    icon: '/favicon.jpg',
+  },
   title: "bremsstrahlung",
   description: "hi! i am bremsstrahlung",
 };
