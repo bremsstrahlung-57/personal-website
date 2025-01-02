@@ -5,7 +5,7 @@ const hero = () => {
     
     <div className='pb-20 pt-20'>
       <div>
-        <h1 className='text-3xl font-bold'>bremsstrahlung</h1>
+        <h1 className='text-3xl font-bold'><a href='https://bremsstrahlung-webp.vercel.app/'><div className='button-container'><button className='button'>bremsstrahlung</button></div></a></h1>
         <p className='text-base pt-4'>19</p>
         <p className='text-base pt-2'>i am a first year student, into computer science and robotics.</p>
         <p className='text-base pt-2'>love to learn (everything)</p>
@@ -13,7 +13,7 @@ const hero = () => {
       </div>
 
       <div className='pt-16'>
-        <h1 className="font-bold text-2xl">
+        <h1 className="font-bold text-2xl border-b-2 border-black-100 border-dashed w-fit">
           experience
         </h1>
         <ol className='text-base pt-4'>
@@ -24,7 +24,7 @@ const hero = () => {
       </div>
 
       <div className='pt-10'>
-        <h1 className="font-bold text-2xl">
+        <h1 className="font-bold text-2xl border-b-2 border-black-100 border-dashed w-fit">
           projects
         </h1>
         <ol className='text-base pt-4'>
@@ -35,14 +35,14 @@ const hero = () => {
       </div>
 
       <div className='pt-10'>
-        <h1 className="font-bold text-2xl">
+        <h1 className="font-bold text-2xl border-b-2 border-black-100 border-dashed w-fit">
           research papers
         </h1>
         <p className='text-base pt-4'>* [no plans for now]</p>
       </div>
 
       <div className='pt-10'>
-        <h1 className="font-bold text-2xl">
+        <h1 className="font-bold text-2xl border-b-2 border-black-100 border-dashed w-fit">
           blogs
         </h1>
         <ol className='text-base pt-4'>
