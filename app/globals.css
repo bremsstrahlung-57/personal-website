@@ -27,6 +27,68 @@ body {
 }
 
 
+.heading-border {
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.heading-border::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right, 
+    #ffffff 0%,
+    #ffffff 100%);
+  background-size: 16px 2px;
+  background-position: 0 0;
+  
+  /* Base transition for both hover and unhover */
+  transition: all 0.5s ease-in-out;
+}
+
+.heading-border:hover::after {
+  width: 100%;
+  background: repeating-linear-gradient(to right,
+    #000 0%,
+    #000 50%,
+    transparent 50%,
+    transparent 100%);
+  background-size: 16px 2px;
+}
+
+
+
+body {
+  --sb-track-color: #8e8f91;
+  --sb-thumb-color: #cfcbcb;
+  --sb-size: 10px;
+}
+
+body::-webkit-scrollbar {
+  width: var(--sb-size)
+}
+
+body::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+  border-radius: 1px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+  border-radius: 1px;
+  
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  body {
+    scrollbar-color: var(--sb-thumb-color)
+                     var(--sb-track-color);
+  }
+}
+
 .light-mode {
   background-color: white;
   color: black;
