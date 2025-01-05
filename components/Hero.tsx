@@ -5,9 +5,9 @@ const hero = () => {
     
     <div className='pb-20 pt-20'>
       <div>
-        <h1 className='text-3xl font-bold'><a href='https://bremsstrahlung-webp.vercel.app/'><div className='button-container'><button className='button'>bremsstrahlung</button></div></a></h1>
+        <h1 className='text-3xl font-bold'><a href='https://bremsstrahlung.vercel.app/'><div className='button-container'><button className='button'>bremsstrahlung</button></div></a></h1>
         <p className='text-base pt-4'>19</p>
-        <p className='text-base pt-2'>i am a first year student, into computer science and robotics.</p>
+        <p className='text-base pt-2'>i am a first year ug student, into computer science and robotics.</p>
         <p className='text-base pt-2'>love to learn (everything)</p>
         <p className='text-base pt-2'>jack of all trades</p>
       </div>
