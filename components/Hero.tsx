@@ -1,9 +1,7 @@
 "use client"; // Ensure this is a Client Component for interactivity
 import React, { useEffect } from "react";
 
-const hero = ({ isDarkMode }: { isDarkMode: boolean }) => {
-  useEffect(() => {
-  }, [isDarkMode]);
+const hero = () => {
 
   return (
     <div className="pb-20 pt-20">
