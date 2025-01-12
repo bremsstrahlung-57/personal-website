@@ -1,5 +1,5 @@
 "use client"; // Ensure this is a Client Component for interactivity
-import React, { useEffect } from "react";
+import React from "react";
 
 const hero = () => {
 
