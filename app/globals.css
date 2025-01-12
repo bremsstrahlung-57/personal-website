@@ -5,6 +5,7 @@
 
 body {
   font-family: "JetBrains Mono", monospace;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .button {
@@ -12,22 +13,26 @@ body {
   padding: 0.7em 1.5em;
   /* font-size: 18px; */
   border-radius: 4px;
-  /* background: #e8e8e8; */
+  background: transparent;
   cursor: pointer;
-  border: 2px solid #000;
-  box-shadow: 6px 6px 12px #5f5f5f, -6px -6px 12px #daf1ff;
-  border-style: dashed;
+  border: 2px solid #000000;
+  /* box-shadow: 6px 6px 12px #5f5f5f, -6px -6px 12px #daf1ff; */
+  /* border-style: dashed; */
+  transition: all 0.5s ease-in-out;
+
 }
-/* .button:hover { */
-/* } */
+/* .button:hover {
+  border: 2px solid #000;
+  background: #3c3d3c;
+  color: #000000;
+} */
 
 .button:active {
   color: #666;
-  box-shadow: inset 4px 4px 12px #c5c5c5, inset -4px -4px 12px #ffffff;
+  /* box-shadow: inset 4px 4px 12px #c5c5c5, inset -4px -4px 12px #ffffff; */
 }
 
-
-.heading-border {
+/* .heading-border {
   position: relative;
   padding-bottom: 2px;
 }
@@ -46,7 +51,7 @@ body {
   background-position: 0 0;
   
   /* Base transition for both hover and unhover */
-  transition: all 0.5s ease-in-out;
+  /* transition: all 0.5s ease-in-out;
 }
 
 .heading-border:hover::after {
@@ -57,8 +62,7 @@ body {
     transparent 50%,
     transparent 100%);
   background-size: 16px 2px;
-}
-
+}  */
 
 
 body {

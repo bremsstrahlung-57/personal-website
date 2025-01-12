@@ -1,14 +1,33 @@
-import React from "react";
-import Switch from "./Switch";
+"use client"; // Ensure this is a Client Component for interactivity
+
+import React, { useState } from "react";
 
 const Footer = () => {
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  const toggleDarkMode = () => {
+    setIsDarkMode((prevMode) => {
+      const newMode = !prevMode;
+      document.body.style.backgroundColor = newMode ? "#222422" : "#e4e4e4";
+      document.body.style.color = newMode ? "#e4e4e4" : "#000000";
+      document.getElementById("foot")?.style.setProperty("background-color", newMode ? "#222422" : "#e4e4e4");
+      document.getElementById("foot")?.style.setProperty("color", newMode ? "#e4e4e4" : "#000000");
+      return newMode;
+    });
+  };
+
   return (
-    <div className="fixed bottom-0 p-4 w-full left-0 border-t-2 border-black-100 flex justify-center bg-white">
+    <div id='foot' className="fixed bottom-0 p-4 w-full left-0 border-t-2 border-black-100 flex justify-center bg-white">
       <a href="https://github.com/bremsstrahlung-57">Github</a>
       <label className="pl-4 pr-4">|</label>
       <a href="https://x.com/barbarik____">Twitter</a>
       <label className="pl-4 pr-4">|</label>
-      <Switch />
+      <div className="flex justify-center items-center pl-4">
+        <label className="switch">
+          <input type="checkbox" checked={isDarkMode} onChange={toggleDarkMode} />
+          <span className="slider" id="mode"></span>
+        </label>
+      </div>
     </div>
   );
 };

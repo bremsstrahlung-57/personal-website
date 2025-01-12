@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     icon: '/favicon.jpg',
   },
   title: "bremsstrahlung",
-  description: "hi! i am bremsstrahlung",
+  description: "hi! i am sagar",
 };
 
 export default function RootLayout({
