@@ -1,28 +1,30 @@
-"use client"; // Ensure this is a Client Component for interactivity
+"use client";
 import React from "react";
 
 const hero = () => {
-
   return (
     <div className="pb-20 pt-20">
       <div>
         <h1 className="text-3xl font-bold">
           <a href="https://bremsstrahlung.vercel.app/">
             <div className="button-container">
-              <button className="button" id="hero">bremsstrahlung</button>
+              <button className="button cornFlowerBlueBorder" id="hero">
+                sagar
+              </button>{" "}
             </div>
           </a>
         </h1>
-        <p className="text-base pt-4">19</p>
+        <p className="text-base pt-2">ai/ml · low-level · game dev · web dev</p>
         <p className="text-base pt-2">
-          i am a first year ug student, into computer science and robotics.
+          Just building cool stuff, breaking things, and figuring it all out.
         </p>
-        <p className="text-base pt-2">love to learn (everything)</p>
-        <p className="text-base pt-2">jack of all trades</p>
+        <p className="text-base pt-2">
+          Curious. Analytical. Builder. Optimizer. Explorer
+        </p>
       </div>
 
       <div className="pt-16">
-        <h1 className="font-bold text-2xl border-b-2 border-black-100 border-dashed w-fit">
+        <h1 className="font-bold text-2xl border-b-2 cornFlowerBlueBorder border-dashed w-fit">
           experience
         </h1>
         <ol className="text-base pt-4 text-gray-600" id="experience">
@@ -33,29 +35,45 @@ const hero = () => {
       </div>
 
       <div className="pt-10">
-        <h1 className="font-bold text-2xl border-b-2 border-black-100 border-dashed w-fit">
+        <h1 className="font-bold text-2xl border-b-2 cornFlowerBlueBorder border-dashed w-fit">
           projects
         </h1>
         <ol className="text-base pt-4 text-gray-600">
-          <li className="pt-2">* [Locked in]</li>
+          <li className="pt-2 cornFlowerBlue">
+            <a>* </a>
+            <a
+              className="no-underline hover:underline"
+              href="https://lofi-radio-man.vercel.app/"
+            >
+              lofi_radio_man
+            </a>
+          </li>
           <li className="pt-2">* [Locked in]</li>
           <li className="pt-2">* [Locked in]</li>
         </ol>
       </div>
 
       <div className="pt-10">
-        <h1 className="font-bold text-2xl border-b-2 border-black-100 border-dashed w-fit">
+        <h1 className="font-bold text-2xl border-b-2 cornFlowerBlueBorder border-dashed w-fit">
           research papers
         </h1>
-        <p className="text-base pt-4 text-gray-600">* [no plans for now]</p>
+        <p className="text-base pt-4 text-gray-600">* (ᴗ˳ᴗ) zZ</p>
       </div>
 
       <div className="pt-10">
-        <h1 className="font-bold text-2xl border-b-2 border-black-100 border-dashed w-fit">
-          blogs
+        <h1 className="font-bold text-2xl border-b-2 cornFlowerBlueBorder border-dashed w-fit">
+          my teachings
         </h1>
-        <ol className="text-base pt-4 text-gray-600">
-          <li className="pt-2">* [Locked in]</li>
+        <ol className="text-base pt-4 text-gray-500">
+          <li className="pt-2 cornFlowerBlue">
+            <a>* </a>
+            <a
+              className="no-underline hover:underline"
+              href="https://github.com/bremsstrahlung-57/numpy_for_noobs"
+            >
+              numpy_for_noobs
+            </a>
+          </li>
           <li className="pt-2">* [Locked in]</li>
           <li className="pt-2">* [Locked in]</li>
         </ol>
