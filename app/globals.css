@@ -11,59 +11,24 @@ body {
 .button {
   color: #090909;
   padding: 0.7em 1.5em;
-  /* font-size: 18px; */
   border-radius: 4px;
   background: transparent;
   cursor: pointer;
   border: 2px solid #000000;
-  /* box-shadow: 6px 6px 12px #5f5f5f, -6px -6px 12px #daf1ff; */
-  /* border-style: dashed; */
+  border-style: dashed;
   transition: all 0.5s ease-in-out;
-
 }
-/* .button:hover {
-  border: 2px solid #000;
-  background: #3c3d3c;
-  color: #000000;
-} */
 
 .button:active {
   color: #666;
-  /* box-shadow: inset 4px 4px 12px #c5c5c5, inset -4px -4px 12px #ffffff; */
+  box-shadow: inset 4px 4px 12px #c5c5c5, inset -4px -4px 12px #ffffff;
 }
-
-/* .heading-border {
-  position: relative;
-  padding-bottom: 2px;
+.cornFlowerBlue {
+  color: cornflowerblue;
 }
-
-.heading-border::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(to right, 
-    #ffffff 0%,
-    #ffffff 100%);
-  background-size: 16px 2px;
-  background-position: 0 0;
-  
-  /* Base transition for both hover and unhover */
-  /* transition: all 0.5s ease-in-out;
+.cornFlowerBlueBorder {
+  border-color: cornflowerblue;
 }
-
-.heading-border:hover::after {
-  width: 100%;
-  background: repeating-linear-gradient(to right,
-    #000 0%,
-    #000 50%,
-    transparent 50%,
-    transparent 100%);
-  background-size: 16px 2px;
-}  */
-
 
 body {
   --sb-track-color: #8e8f91;
@@ -72,7 +37,7 @@ body {
 }
 
 body::-webkit-scrollbar {
-  width: var(--sb-size)
+  width: var(--sb-size);
 }
 
 body::-webkit-scrollbar-track {
@@ -83,13 +48,11 @@ body::-webkit-scrollbar-track {
 body::-webkit-scrollbar-thumb {
   background: var(--sb-thumb-color);
   border-radius: 1px;
-  
 }
 
 @supports not selector(::-webkit-scrollbar) {
   body {
-    scrollbar-color: var(--sb-thumb-color)
-                     var(--sb-track-color);
+    scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
   }
 }
 
@@ -103,10 +66,7 @@ body::-webkit-scrollbar-thumb {
   color: white;
 }
 
-/* From Uiverse.io by Voxybuns */
-/* The switch - the box around the slider */
 .switch {
-  /* Variables */
   --switch_width: 2em;
   --switch_height: 1em;
   --thumb_color: #e8e8e8;
@@ -120,14 +80,12 @@ body::-webkit-scrollbar-thumb {
   height: var(--switch_height);
 }
 
-/* Hide default HTML checkbox */
 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
-/* The slider */
 .slider {
   box-sizing: border-box;
   border: 2px solid var(--outline_color);
@@ -166,7 +124,6 @@ input:focus-visible + .slider {
   box-shadow: 0 0 0 2px var(--track_active_color);
 }
 
-/* Raise thumb when hovered */
 input:hover + .slider:before {
   transform: translateY(-0.3em);
   box-shadow: 0 0.3em 0 var(--outline_color);
@@ -177,7 +134,6 @@ input:checked + .slider:before {
     translateY(-0.2em);
 }
 
-/* Raise thumb when hovered & checked */
 input:hover:checked + .slider:before {
   transform: translateX(calc(var(--switch_width) - var(--switch_height)))
     translateY(-0.3em);
