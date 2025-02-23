@@ -1,4 +1,4 @@
-"use client"; // Ensure this is a Client Component for interactivity
+"use client";
 
 import React, { useState } from "react";
 
@@ -8,7 +8,7 @@ const Footer = () => {
   const toggleDarkMode = () => {
     setIsDarkMode((prevMode) => {
       const newMode = !prevMode;
-      document.body.style.backgroundColor = newMode ? "#222422" : "#e4e4e4";
+      document.body.style.backgroundColor = newMode ? "#222422" : "#ffffff";
       document.body.style.color = newMode ? "#e4e4e4" : "#000000";
       document
         .getElementById("foot")

@@ -1,11 +1,14 @@
 "use client";
 import React from "react";
+import Link from "next/link";
+import Heading from "./heading";
+import Footer from "./Footer";
 
 const hero = () => {
   return (
     <div className="pb-20 pt-20">
       <div>
-        <h1 className="text-3xl font-bold">
+        {/* <h1 className="text-3xl font-bold">
           <a href="https://bremsstrahlung.vercel.app/">
             <div className="button-container">
               <button className="button cornFlowerBlueBorder" id="hero">
@@ -13,10 +16,11 @@ const hero = () => {
               </button>{" "}
             </div>
           </a>
-        </h1>
-        <p className="text-base pt-2">ai/ml · low-level · game dev · web dev</p>
+        </h1> */}
+        <Heading />
+        <p className="text-base pt-8">ai/ml · low-level · game dev · web dev</p>
         <p className="text-base pt-2">
-          Just building cool stuff, breaking things, and figuring it all out.
+          just building cool stuff, breaking things, and figuring it all out.
         </p>
         <p className="text-base pt-2">
           Curious. Analytical. Builder. Optimizer. Explorer
@@ -51,6 +55,12 @@ const hero = () => {
           <li className="pt-2">* [Locked in]</li>
           <li className="pt-2">* [Locked in]</li>
         </ol>
+        <Link
+          href="/projects"
+          className="no-underline hover:underline cornFlowerBlue"
+        >
+          * more →
+        </Link>
       </div>
 
       <div className="pt-10">
@@ -77,6 +87,12 @@ const hero = () => {
           <li className="pt-2">* [Locked in]</li>
           <li className="pt-2">* [Locked in]</li>
         </ol>
+        <Link
+          href="/teaching"
+          className="no-underline hover:underline cornFlowerBlue"
+        >
+          * more →
+        </Link>
       </div>
     </div>
   );
