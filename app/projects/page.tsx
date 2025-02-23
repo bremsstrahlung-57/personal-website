@@ -26,7 +26,7 @@ export default function Teaching() {
           <li className="pt-4">* [Locked in]</li>
         </ol>
       </div>
-      {/* <Footer /> */}
+      <Footer />
     </div>
   );
 }
