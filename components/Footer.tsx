@@ -33,7 +33,7 @@ const Footer = () => {
       <a href="https://github.com/bremsstrahlung-57">github</a>
       <label className="pl-4 pr-4">|</label>
       <a href="https://x.com/barbarik____">twitter/x</a>
-      <label className="pl-4 pr-4">|</label>
+      {/* <label className="pl-4 pr-4">|</label>
       <div className="flex justify-center items-center pl-4">
         <label className="switch">
           <input
@@ -43,7 +43,7 @@ const Footer = () => {
           />
           <span className="slider" id="mode"></span>
         </label>
-      </div>
+      </div> */}
     </div>
   );
 };

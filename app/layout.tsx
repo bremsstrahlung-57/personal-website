@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 // import { Geist, Geist_Mono } from "next/font/google";
-import { JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Sixtyfour } from "next/font/google";
+
 import "./globals.css";
 
 const geistSans = JetBrains_Mono({
@@ -12,6 +13,10 @@ const geistMono = JetBrains_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+const sixtyFour = Sixtyfour({
+  variable: "--font-sixty-four",
+  subsets: ["latin"],
+})
 
 export const metadata: Metadata = {
   icons: {
