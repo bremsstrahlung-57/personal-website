@@ -5,7 +5,7 @@ import React from "react";
 
 export default function Teaching() {
   return (
-    <div className="pb-20 pt-20">
+    <div className="h-full w-full pb-20 pt-20">
       <div className="flex-col flex justify-center items-center mr-[20%] ml-[20%]">
         <Heading />
         <ol className="text-base pt-4 text-gray-500">

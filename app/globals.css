@@ -2,13 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap");
-@import url('https://fonts.googleapis.com/css2?family=Sixtyfour&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Sixtyfour&display=swap");
 
 body {
-  font-family:"Sixtyfour","JetBrains Mono", monospace;
+  font-family: "Sixtyfour", "JetBrains Mono", monospace;
   transition: background-color 0.3s, color 0.3s;
+  height: 100vw;
+  background: -webkit-linear-gradient(to bottom, #fafafa, #a1a1a1);
+  background: linear-gradient(to bottom, #fafafa, #a1a1a1);
 }
-
 
 .button {
   color: #090909;
