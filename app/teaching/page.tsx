@@ -18,9 +18,9 @@ export default function Teaching() {
               numpy_for_noobs
             </a>
             <p className="text-gray-500 text-[12px] ">
-              I created this guide while learning NumPy myself. Inside, you'll find clear
-              examples and explanations of the most commonly used NumPy
-              functions in Machine Learning.
+              I created this guide while learning NumPy myself. Inside,
+              you&apos;ll find clear examples and explanations of the most
+              commonly used NumPy functions in Machine Learning.
             </p>
           </li>
           <li className="pt-4">* [Locked in]</li>
