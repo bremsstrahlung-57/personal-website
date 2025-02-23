@@ -2,7 +2,6 @@
 import React from "react";
 import Link from "next/link";
 import Heading from "./heading";
-import Footer from "./Footer";
 
 const hero = () => {
   return (
