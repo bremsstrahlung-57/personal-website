@@ -4,11 +4,12 @@ import React from "react";
 import Footer from "@/components/Footer";
 
 export default function Teaching() {
+  
   return (
-    <div className="pb-20 pt-20">
+    <div className="h-full w-full pb-20 pt-20 crt">
       <div className="flex-col flex justify-center items-center mr-[20%] ml-[20%]">
         <Heading />
-        <ol className="text-base pt-4">
+        <ol className="text-base pt-4 text-gray-500">
           <li className="pt-4 cornFlowerBlue">
             <a>* </a>
             <a
@@ -18,7 +19,7 @@ export default function Teaching() {
               lofi_radio_man
             </a>
           </li>
-          <p className="text-gray-500 text-[14px] ">
+          <p className="text-gray-800 text-[14px] ">
             A Lofi Relaxing website that plays music using hidden Youtube
             iFrames API
           </p>

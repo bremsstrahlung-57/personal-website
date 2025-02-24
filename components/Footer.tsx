@@ -1,40 +1,46 @@
 "use client";
 
 import React from "react";
-// import { useState } from "react";
+import { useState } from "react";
 
 const Footer = () => {
-  // const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
-  // const toggleDarkMode = () => {
-  //   setIsDarkMode((prevMode) => {
-  //     const newMode = !prevMode;
-  //     document.body.style.backgroundColor = newMode ? "#222422" : "#ffffff";
-  //     document.body.style.color = newMode ? "#e4e4e4" : "#000000";
-  //     document
-  //       .getElementById("foot")
-  //       ?.style.setProperty(
-  //         "background-color",
-  //         newMode ? "#222422" : "#e4e4e4"
-  //       );
-  //       document
-  //       .getElementById("foot")
-  //       ?.style.setProperty("color", newMode ? "#e4e4e4" : "#000000");
+  const toggleDarkMode = () => {
+    setIsDarkMode((prevMode) => {
+      const newMode = !prevMode;
+      document.body.style.backgroundColor = newMode ? "#222422" : "#ffffff";
+      document.body.style.color = newMode ? "#e4e4e4" : "#000000";
+      document
+        .getElementById("foot")
+        ?.style.setProperty(
+          "background-color",
+          newMode ? "#222422" : "#e4e4e4"
+        );
+        document
+        .getElementById("foot")
+        ?.style.setProperty("color", newMode ? "#e4e4e4" : "#000000");
       
-  //     document.getElementById("hero")?.style.setProperty("color", newMode ? "#e4e4e4" : "#000000");
-  //     return newMode;
-  //   });
-  // };
+      document.getElementById("hero")?.style.setProperty("color", newMode ? "#e4e4e4" : "#000000");
+      console.log(newMode);
+      return newMode;
+    });
+  };
 
   return (
     <div
       id="foot"
       className="fixed bottom-0 p-4 w-full left-0 border-t-2 border-black-100 flex justify-center bg-white"
     >
-      <a href="https://github.com/bremsstrahlung-57">github</a>
+      <a
+        href="https://github.com/bremsstrahlung-57"
+        className=""
+      >
+        github
+      </a>
       <label className="pl-4 pr-4">|</label>
-      <a href="https://x.com/barbarik____">twitter/x</a>
-      {/* <label className="pl-4 pr-4">|</label>
+      <a href="https://x.com/barbarik____" className="links">twitter/x</a>
+      <label className="pl-4 pr-4">|</label>
       <div className="flex justify-center items-center pl-4">
         <label className="switch">
           <input
@@ -44,7 +50,7 @@ const Footer = () => {
           />
           <span className="slider" id="mode"></span>
         </label>
-      </div> */}
+      </div>
     </div>
   );
 };

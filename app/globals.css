@@ -2,20 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Sixtyfour&display=swap");
 
 body {
-  font-family: "Sixtyfour", "JetBrains Mono", monospace;
+  font-family: "JetBrains Mono", monospace;
   transition: background-color 0.3s, color 0.3s;
   height: 100vw;
-  background: -webkit-linear-gradient(to bottom, #fafafa, #a1a1a1);
-  background: linear-gradient(to bottom, #fafafa, #a1a1a1);
+  font-weight: bold;
+  /* background: whitesmoke; */
 }
 
 .button {
   color: #090909;
   padding: 0.7em 1.5em;
-  border-radius: 4px;
+  border-radius: 1px;
   background: transparent;
   cursor: pointer;
   border: 2px solid #000000;
@@ -143,3 +142,37 @@ input:hover:checked + .slider:before {
     translateY(-0.3em);
   box-shadow: 0 0.3em 0 var(--outline_color);
 }
+
+/* .crt::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(65, 110, 69, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.06),
+      rgba(0, 255, 0, 0.02),
+      rgba(0, 0, 255, 0.06)
+    );
+  z-index: 100;
+  background-size: 100% 4px, 8px 100%;
+  pointer-events: none;
+}
+
+.crt::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: rgba(55, 90, 56, 0.1);
+  opacity: 0;
+  z-index: 100;
+  pointer-events: none;
+} */

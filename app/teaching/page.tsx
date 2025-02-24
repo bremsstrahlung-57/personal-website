@@ -5,7 +5,7 @@ import React from "react";
 
 export default function Teaching() {
   return (
-    <div className="h-full w-full pb-20 pt-20">
+    <div className="h-full w-full pb-20 pt-20 crt">
       <div className="flex-col flex justify-center items-center mr-[20%] ml-[20%]">
         <Heading />
         <ol className="text-base pt-4 text-gray-500">
@@ -17,7 +17,7 @@ export default function Teaching() {
             >
               numpy_for_noobs
             </a>
-            <p className="text-gray-500 text-[12px] ">
+            <p className="text-gray-800 text-[12px] ">
               I created this guide while learning NumPy myself. Inside,
               you&apos;ll find clear examples and explanations of the most
               commonly used NumPy functions in Machine Learning.

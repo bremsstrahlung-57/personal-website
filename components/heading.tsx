@@ -8,7 +8,7 @@ const Heading = () => {
         <a href="https://bremsstrahlung.vercel.app/">
           <div className="button-container">
             <button className="button cornFlowerBlueBorder" id="hero">
-              sagar
+              bremsstrahlung
             </button>{" "}
           </div>
         </a>
