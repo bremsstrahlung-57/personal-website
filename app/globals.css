@@ -143,7 +143,8 @@ input:hover:checked + .slider:before {
   box-shadow: 0 0.3em 0 var(--outline_color);
 }
 
-/* .crt::before {
+/*https://github.com/namishh/onesemester*/
+.crt::before {
   content: " ";
   display: block;
   position: fixed;
@@ -175,4 +176,4 @@ input:hover:checked + .slider:before {
   opacity: 0;
   z-index: 100;
   pointer-events: none;
-} */
+}

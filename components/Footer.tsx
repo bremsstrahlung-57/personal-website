@@ -9,20 +9,22 @@ const Footer = () => {
   const toggleDarkMode = () => {
     setIsDarkMode((prevMode) => {
       const newMode = !prevMode;
-      document.body.style.backgroundColor = newMode ? "#222422" : "#ffffff";
+      document.body.style.backgroundColor = newMode ? "#111" : "#ffffff";
       document.body.style.color = newMode ? "#e4e4e4" : "#000000";
       document
         .getElementById("foot")
         ?.style.setProperty(
           "background-color",
-          newMode ? "#222422" : "#e4e4e4"
+          newMode ? "#111" : "#ffffff"
         );
         document
         .getElementById("foot")
         ?.style.setProperty("color", newMode ? "#e4e4e4" : "#000000");
       
       document.getElementById("hero")?.style.setProperty("color", newMode ? "#e4e4e4" : "#000000");
-      console.log(newMode);
+      document
+        .getElementById("out")
+        ?.style.setProperty("border-color", newMode ? "#ffffff" : "#000000");
       return newMode;
     });
   };

@@ -1,33 +1,29 @@
 "use client";
-import Heading from "@/components/heading";
 import React from "react";
-import Footer from "@/components/Footer";
 
-export default function Teaching() {
-  
+export default function Projects() {
   return (
-    <div className="h-full w-full pb-20 pt-20 crt">
-      <div className="flex-col flex justify-center items-center mr-[20%] ml-[20%]">
-        <Heading />
-        <ol className="text-base pt-4 text-gray-500">
-          <li className="pt-4 cornFlowerBlue">
-            <a>* </a>
-            <a
-              className="no-underline hover:underline"
-              href="https://lofi-radio-man.vercel.app/"
-            >
-              lofi_radio_man
-            </a>
-          </li>
-          <p className="text-gray-800 text-[14px] ">
-            A Lofi Relaxing website that plays music using hidden Youtube
-            iFrames API
-          </p>
-          <li className="pt-4">* [Locked in]</li>
-          <li className="pt-4">* [Locked in]</li>
-        </ol>
-      </div>
-      <Footer />
+    <div className="pt-10">
+      <h1 className="font-bold text-2xl border-b-2 cornFlowerBlueBorder border-dashed w-fit">
+        projects
+      </h1>
+      <ol className="text-base pt-4 text-gray-600">
+        <li className="pt-2 cornFlowerBlue">
+          <a>* </a>
+          <a
+            className="no-underline hover:underline"
+            href="https://lofi-radio-man.vercel.app/"
+          >
+            lofi_radio_man
+          </a>
+        </li>
+        <p className="text-[14px] mb-2">
+          A relaxing web-based Lofi music player using YouTube's hidden iFrame
+          API. Tech Used: HTML, CSS, JavaScript, Vite
+        </p>
+        <li className="pt-2">* [Locked in]</li>
+        <li className="pt-2">* [Locked in]</li>
+      </ol>
     </div>
   );
 }
