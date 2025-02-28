@@ -18,8 +18,8 @@ export default function Projects() {
           </a>
         </li>
         <p className="text-[14px] mb-2">
-          A relaxing web-based Lofi music player using YouTube's hidden iFrame
-          API. Tech Used: HTML, CSS, JavaScript, Vite
+          A relaxing web-based Lofi music player using YouTube&apos;s hidden
+          iFrame API. Tech Used: HTML, CSS, JavaScript, Vite
         </p>
         <li className="pt-2">* [Locked in]</li>
         <li className="pt-2">* [Locked in]</li>
