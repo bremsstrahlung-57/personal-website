@@ -5,7 +5,7 @@ export default function Teaching() {
   return (
     <div className="pt-10">
       <h1 className="font-bold text-2xl border-b-2 cornFlowerBlueBorder border-dashed w-fit">
-        my teachings
+        Jñāna Logs (Logs of Knowledge)
       </h1>
       <ol className="text-base pt-4 text-gray-500">
         <li className="pt-2 cornFlowerBlue">
