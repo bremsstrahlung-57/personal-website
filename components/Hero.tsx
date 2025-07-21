@@ -14,12 +14,9 @@ const hero = () => {
         <Heading />
         <p className="text-base pt-8">AI/ML · Systems · Games · Web</p>
         <p className="text-base pt-2">
-          Just building stuff, Breaking things, and Figuring it all out.
+          Just building stuff, breaking things, and figuring it all out.
         </p>
         <p className="text-base pt-2">Not perfect. Just persistent</p>
-        <p className="text-base pt-2">
-          Curious. Analytical. Builder. Optimizer. Explorer
-        </p>
       </div>
 
       <div className="pt-16">
@@ -41,8 +38,7 @@ const hero = () => {
         <h1 className="font-bold text-2xl border-b-2 cornFlowerBlueBorder border-dashed w-fit">
           pictures i clicked
         </h1>
-        <p className="text-base pt-4 text-gray-600">* (ᴗ˳ᴗ) zZ</p>
-        <p className="text-base pt-4 text-gray-600">* soon</p>
+        <p className="text-base pt-4 text-gray-600">working on it</p>
       </div>
     </div>
   );

@@ -18,11 +18,15 @@ export default function Teaching() {
           </a>
         </li>
         <p className="text-[14px] mb-2">
-          A beginner-friendly guide to NumPy, helping new programmers understand
-          array manipulation and numerical operations. Tech Used: Python, NumPy
+          <a>
+            A beginner-friendly guide to NumPy, helping new programmers
+            understand array manipulation and numerical operations.
+          </a>
+          <br></br>
+          <a>Lang: Python(NumPy)</a>
         </p>
-        <li className="pt-2">* [Locked in]</li>
-        <li className="pt-2">* [Locked in]</li>
+        <li className="pt-2">* [Learning]</li>
+        <li className="pt-2">* [Learning]</li>
       </ol>
     </div>
   );

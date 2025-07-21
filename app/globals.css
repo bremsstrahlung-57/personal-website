@@ -160,7 +160,7 @@ input:hover:checked + .slider:before {
       rgba(0, 0, 255, 0.06)
     );
   z-index: 100;
-  background-size: 100% 2px, 8px 100%;
+  background-size: 100% 4px, 4px 100%;
   pointer-events: none;
 }
 
