@@ -5,9 +5,9 @@ export default function Teaching() {
   return (
     <div className="pt-10">
       <h1 className="font-bold text-2xl border-b-2 cornFlowerBlueBorder border-dashed w-fit">
-        Jñāna Logs (Logs of Knowledge)
+        Logs
       </h1>
-      <ol className="text-base pt-4 text-gray-500">
+      <ol className="text-base pt-4 text-gray-600 dark:text-gray-400">
         <li className="pt-2 cornFlowerBlue">
           <a>* </a>
           <a
@@ -17,16 +17,11 @@ export default function Teaching() {
             numpy_for_noobs
           </a>
         </li>
-        <p className="text-[14px] mb-2">
-          <a>
-            A beginner-friendly guide to NumPy, helping new programmers
-            understand array manipulation and numerical operations.
-          </a>
-          <br></br>
-          <a>Lang: Python(NumPy)</a>
+        <p className="text-[14px] mb-2 text-gray-600 dark:text-gray-400">
+          <a>A beginner-friendly guide to NumPy, helping new programmers.</a>
         </p>
-        <li className="pt-2">* [Learning]</li>
-        <li className="pt-2">* [Learning]</li>
+        <li className="pt-2">* [Documenting]</li>
+        <li className="pt-2">* [Documenting]</li>
       </ol>
     </div>
   );

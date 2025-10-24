@@ -16,11 +16,11 @@ const geistMono = JetBrains_Mono({
 const sixtyFour = Sixtyfour({
   variable: "--font-sixty-four",
   subsets: ["latin"],
-})
+});
 
 export const metadata: Metadata = {
   icons: {
-    icon: '/favicon.jpg',
+    icon: "/favicon.jpg",
   },
   title: "bremsstrahlung",
   description: "hi! i am sagar",
@@ -34,7 +34,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${sixtyFour.variable}antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${sixtyFour.variable} antialiased bg-white dark:bg-[#111] text-black dark:text-[#e4e4e4] transition-colors duration-300`}
       >
         {children}
       </body>
