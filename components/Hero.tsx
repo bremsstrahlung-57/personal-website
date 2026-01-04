@@ -12,11 +12,24 @@ const hero = () => {
     >
       <div id="hero" className="text-black dark:text-[#e4e4e4]">
         <Heading />
-        <p className="text-base pt-8">AI/ML · Low Level · Game Dev · Web</p>
-        <p className="text-base pt-2">Trying to make/build something GREAT.</p>
+        <p className="text-xs pt-8 italic">
+          {" "}
+          The uncertainty ends when you act. Until then, you&apos;re just
+          torturing yourself with possibilities.
+        </p>
+        <p className="text-sm pt-8">
+          B.Tech AI & Data Science student working across low-level programming
+          and applied machine learning.
+        </p>
+        <p className="text-sm pt-8">AI/ML · Low Level · Game Dev · Web</p>
+        <p className="text-sm pt-2">Python · C++ · C · Rust · SQL</p>
+        <p className="text-sm pt-8">
+          I care about understanding how things work end to end, from memory and
+          kernels to models and inference.
+        </p>
       </div>
 
-      <div className="pt-16">
+      {/*<div className="pt-16">
         <h1 className="font-bold text-2xl border-b-2 cornFlowerBlueBorder border-dashed w-fit">
           Experience
         </h1>
@@ -28,7 +41,7 @@ const hero = () => {
           <li className="pt-2">* [finding]</li>
           <li className="pt-2">* [finding]</li>
         </ol>
-      </div>
+      </div>*/}
 
       <Projects />
 

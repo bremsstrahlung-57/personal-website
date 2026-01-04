@@ -28,9 +28,7 @@ export default function Projects() {
             href="https://github.com/bremsstrahlung-57/music_playr"
           >
             music_playr{" "}
-            <span className="text-opacity-65 text-black-100 dark:text-gray-500">
-              (in dev)
-            </span>
+            <span className="text-opacity-65 text-black-100 dark:text-gray-500"></span>
           </a>
         </li>
         <p className="text-[14px] mb-2 text-gray-600 dark:text-gray-400">
@@ -75,9 +73,6 @@ export default function Projects() {
         <p className="text-[14px] mb-2 text-gray-600 dark:text-gray-400">
           <a>A lofi music player using YouTube&apos;s iFrame API.</a>
         </p>
-
-        <li className="pt-2">* [Locked in]</li>
-        <li className="pt-2">* [Locked in]</li>
       </ol>
     </div>
   );

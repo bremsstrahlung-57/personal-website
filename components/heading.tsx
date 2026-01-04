@@ -12,7 +12,6 @@ const Heading = () => {
             </button>{" "}
           </div>
         </a>
-        <a className="text-base">India</a>
       </h1>
     </div>
   );

@@ -31,7 +31,7 @@ const Footer = () => {
         github
       </a>
       <label className="pl-4 pr-4">|</label>
-      <a href="https://x.com/barbarik____" className="links">
+      <a href="https://x.com/sagar0x5" className="links">
         twitter/x
       </a>
       <label className="pl-4 pr-4">|</label>
