@@ -19,8 +19,8 @@ export default function Teaching() {
         </li>
         <p className="text-[14px] mb-2 text-gray-600 dark:text-gray-400">
           <a>
-            A beginner-friendly guide to NumPy. It has many important and
-            commonly used functions and explained in really simple way.
+            A practical NumPy reference covering the functions youll actually
+            use, with clear examples.
           </a>
         </p>
         <li className="pt-2 cornFlowerBlue">

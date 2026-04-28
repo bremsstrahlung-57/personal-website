@@ -12,13 +12,26 @@ export default function Projects() {
           <a>* </a>
           <a
             className="no-underline hover:underline"
+            href="https://github.com/bremsstrahlung-57/lodestone"
+          >
+            Lodestone
+          </a>
+        </li>
+        <p className="text-[14px] mb-2 text-gray-600 dark:text-gray-400">
+          <a>A local-first semantic search engine for your own documents.</a>
+        </p>
+
+        <li className="pt-2 cornFlowerBlue">
+          <a>* </a>
+          <a
+            className="no-underline hover:underline"
             href="https://github.com/bremsstrahlung-57/sunny"
           >
             Sunny
           </a>
         </li>
         <p className="text-[14px] mb-2 text-gray-600 dark:text-gray-400">
-          <a>A beautiful CLI weather app</a>
+          <a>Fetches and displays weather forecasts from the terminal.</a>
         </p>
 
         <li className="pt-2 cornFlowerBlue">
@@ -32,7 +45,7 @@ export default function Projects() {
           </a>
         </li>
         <p className="text-[14px] mb-2 text-gray-600 dark:text-gray-400">
-          <a>A GUi music player built with C++, miniaudio and ImGui</a>
+          <a>A desktop music player built in C++ with ImGui and miniaudio.</a>
         </p>
 
         <li className="pt-2 cornFlowerBlue">

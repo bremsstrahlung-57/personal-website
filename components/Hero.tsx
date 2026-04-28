@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Heading from "./heading";
+import RandomImage from "./RandomImage";
 import Teaching from "@/app/teaching/page";
 import Projects from "@/app/projects/page";
 
@@ -8,24 +9,21 @@ const hero = () => {
   return (
     <div
       id="out"
-      className="p-20 md:m-20 md:border-2 border-dashed border-black dark:border-white m-0 border-0"
+      className="p-20 md:m-16 md:border-2 border-dashed border-black dark:border-white m-0 border-0"
     >
       <div id="hero" className="text-black dark:text-[#e4e4e4]">
         <Heading />
-        <p className="text-xs pt-8 italic">
+        <p className="text-sm text-muted-foreground text-gray-500 dark:text-gray-400 italic pt-6">
           {" "}
           The uncertainty ends when you act. Until then, you&apos;re just
           torturing yourself with possibilities.
         </p>
-        <p className="text-sm pt-8">
-          B.Tech AI & Data Science student working across low-level programming
-          and applied machine learning.
+        <p className="text-base pt-12">second year, engineering</p>
+        <p className="text-base text-gray-500 dark:text-gray-400 pt-10">
+          ai · systems · web
         </p>
-        <p className="text-sm pt-8">AI/ML · Low Level · Game Dev · Web</p>
-        <p className="text-sm pt-2">Python · C++ · C · Rust · SQL</p>
-        <p className="text-sm pt-8">
-          I care about understanding how things work end to end, from memory and
-          kernels to models and inference.
+        <p className="text-base text-gray-500 dark:text-gray-400 pt-1">
+          python · c++ · c · rust
         </p>
       </div>
 
@@ -46,6 +44,8 @@ const hero = () => {
       <Projects />
 
       <Teaching />
+
+      <RandomImage />
     </div>
   );
 };

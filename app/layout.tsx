@@ -20,10 +20,10 @@ const sixtyFour = Sixtyfour({
 
 export const metadata: Metadata = {
   icons: {
-    icon: "/favicon.jpg",
+    icon: "smile.jpg",
   },
   title: "bremsstrahlung",
-  description: "hi! i am sagar",
+  description: "better days are coming",
 };
 
 export default function RootLayout({
