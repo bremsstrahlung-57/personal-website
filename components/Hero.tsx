@@ -9,7 +9,7 @@ const hero = () => {
   return (
     <div
       id="out"
-      className="p-20 md:m-16 md:border-2 border-dashed border-black dark:border-white m-0 border-0"
+      className="p-20 md:m-16 md:border-4 border-dashed border-black dark:border-white m-0 border-0"
     >
       <div id="hero" className="text-black dark:text-[#e4e4e4]">
         <Heading />
@@ -44,6 +44,10 @@ const hero = () => {
       <Projects />
 
       <Teaching />
+
+      <div className="w-full flex justify-center pt-16 pb-4">
+        <div className="w-72 border-t border-solid border-gray-300 dark:border-gray-700"></div>
+      </div>
 
       <RandomImage />
     </div>
