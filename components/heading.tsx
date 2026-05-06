@@ -159,6 +159,23 @@ const messages = [
   "you are not separate from the story, you are the story",
   "even confusion is a form of progress",
   "keep going, if only to see what happens",
+  "Oh no! You got older again",
+  "you don't exist",
+  "Who Am I",
+  "or is your portfolio attarcting exactly who it's designed for?",
+  "or are you showing projects that speak to everyone (and no one)?",
+  "Do you love cats?:3",
+  "stay determined",
+  "are you lost?",
+  "We are like strangers who know each other very well.",
+  "Nietzsche spoke of this.",
+  "hotel",
+  "It's about time but finally...",
+  "do you want me to add this line or you're pointing to somethine else?",
+  "LAST NIGHT I DREAMT THAT SOMEBODY LOVED ME.",
+  "damn",
+  "type shi",
+  "Have you tried not giving up and using whimsy and hope",
 ];
 
 const Heading = () => {
