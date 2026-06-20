@@ -37,28 +37,28 @@ const Footer = () => {
   return (
     <div
       id="foot"
-      className="fixed bottom-0 p-4 w-full left-0 border-t-2 border-black dark:border-white flex justify-center items-center bg-white dark:bg-[#111] text-black dark:text-[#e4e4e4] text-xs sm:text-base transition-colors duration-200"
+      className="fixed bottom-0 left-0 flex w-full items-center justify-center border-t-2 border-black bg-white p-4 text-xs text-black transition-colors duration-200 dark:border-white dark:bg-[#111] dark:text-[#e4e4e4] sm:text-base"
     >
-      <div className="flex justify-center items-center gap-4 sm:gap-6 divide-x divide-gray-400 dark:divide-gray-600">
+      <div className="flex items-center justify-center gap-4 divide-x divide-gray-400 dark:divide-gray-600 sm:gap-6">
         <a
           href="https://github.com/bremsstrahlung-57"
-          className="hover:text-gray-500 dark:hover:text-gray-400 transition-colors"
+          className="transition-colors hover:text-gray-500 dark:hover:text-gray-400"
         >
           github
         </a>
         <a
           href="https://x.com/sagar0x5"
-          className="pl-4 sm:pl-6 links hover:text-gray-500 dark:hover:text-gray-400 transition-colors"
+          className="pl-4 transition-colors hover:text-gray-500 dark:hover:text-gray-400 sm:pl-6"
         >
           twitter/x
         </a>
         <a
           href="https://www.linkedin.com/in/sagar-sharma-20a467262/"
-          className="pl-4 sm:pl-6 links hover:text-gray-500 dark:hover:text-gray-400 transition-colors"
+          className="pl-4 transition-colors hover:text-gray-500 dark:hover:text-gray-400 sm:pl-6"
         >
           linkedin
         </a>
-        <div className="pl-4 sm:pl-6 flex justify-center items-center">
+        <div className="flex items-center justify-center pl-4 sm:pl-6">
           <label className="switch">
             <input
               type="checkbox"
