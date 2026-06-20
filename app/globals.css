@@ -1,17 +1,22 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap");
 @import url("https://unpkg.com/98.css");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+html {
+    min-height: 100%;
+}
+
 body {
-    font-family: "JetBrains Mono", monospace;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 400;
     transition:
         background-color 0.3s,
         color 0.3s;
-    height: 100vw;
-    font-weight: bold;
 }
 
 .button {
@@ -20,16 +25,8 @@ body {
     border-radius: 1px;
     background: transparent;
     cursor: pointer;
-    border: 3px solid #000000;
-    border-style: dashed;
+    border: 3px dashed #000000;
     transition: all 0.2s ease-in-out;
-}
-
-.button-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 3%;
 }
 
 .dark .button {
@@ -59,31 +56,10 @@ body {
     color: #000000 !important;
 }
 
-.dark .button:hover {
-    border-style: solid !important;
-    border-width: 3px !important;
-    border-color: #ffffff #000000 #000000 #ffffff !important;
-    box-shadow:
-        inset 3px 3px 0px #dfdfdf,
-        inset -3px -3px 0px #808080 !important;
-    background-color: #c0c0c0 !important;
-    color: #000000 !important;
-}
-
-.dark .button:active {
-    border-style: solid !important;
-    border-width: 3px !important;
-    border-color: #000000 #ffffff #ffffff #000000 !important;
-    box-shadow:
-        inset 3px 3px 0px #808080,
-        inset -3px -3px 0px #dfdfdf !important;
-    background-color: #c0c0c0 !important;
-    color: #000000 !important;
-}
-
 .cornFlowerBlue {
     color: cornflowerblue;
 }
+
 .cornFlowerBlue:hover {
     color: #0066cc;
 }
