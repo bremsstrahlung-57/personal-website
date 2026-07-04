@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import Footer from "./Footer";
+import { GameOfLifeBackground } from "./GameOfLifeBackground";
 
 type SiteShellProps = {
   children: ReactNode;
@@ -10,7 +11,7 @@ type SiteShellProps = {
 export function SiteShell({ children, wide = false }: SiteShellProps) {
   return (
     <main className="relative min-h-screen overflow-hidden px-5 pb-28 pt-8 text-black dark:text-[#e4e4e4] sm:px-10">
-      <div className="absolute inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:6rem_4rem] dark:bg-[#111] dark:bg-[linear-gradient(to_right,#333_1px,transparent_1px),linear-gradient(to_bottom,#333_1px,transparent_1px)]" />
+      <GameOfLifeBackground />
       <div className={`mx-auto w-full ${wide ? "max-w-4xl" : "max-w-3xl"}`}>
         <nav className="mb-8 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 sm:text-sm">
           <Link

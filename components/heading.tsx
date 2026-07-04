@@ -255,7 +255,6 @@ const messages = [
   "choice is the costume fate wears to parties",
   "it gets easier",
   "nothing blooms all year, be patient with yourself",
-  "or is your portfolio attarcting exactly who it's designed for?",
   "palimpsest",
   "octopuses have three hearts",
   "you are not too much, some places are too small",
@@ -414,7 +413,7 @@ const Heading = () => {
                   )
                 }
               />
-              <p style={{ margin: 0, fontSize: "18px", lineHeight: "1.4" }}>
+              <p style={{ margin: 0, fontSize: "20px", lineHeight: "1.4" }}>
                 {dialogMessage}
               </p>
             </div>
