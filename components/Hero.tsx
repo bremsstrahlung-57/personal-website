@@ -68,7 +68,7 @@ export default function Hero() {
             </a>
             <a>
               : researching on does finetuning and quantization pipeline (PTQ vs
-              QoLora) affect the confidence of LLMs.
+              QLoRa) affect the confidence of LLMs.
             </a>
           </p>
         </div>
