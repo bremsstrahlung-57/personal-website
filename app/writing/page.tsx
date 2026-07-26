@@ -7,14 +7,14 @@ export default function WritingPage() {
   return (
     <SiteShell>
       <ArchiveHeader
-        eyebrow="complete note archive"
+        eyebrow=""
         title="Research & writing"
-        description="Longer notes, references, and research sketches around ML reliability, search systems, and practical technical learning."
+        description=""
       />
       <ContentSection
-        eyebrow={`${writings.length} entries indexed`}
-        title="All writing"
-        description="Research notes and guides, collected in one place."
+        eyebrow=""
+        title=""
+        description=""
         items={writings}
       />
     </SiteShell>

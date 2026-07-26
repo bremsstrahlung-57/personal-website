@@ -2,6 +2,7 @@ import { ContentSection } from "./ContentSection";
 import { GameOfLifeToggle } from "./GameOfLifeToggle";
 import Heading from "./heading";
 import RandomImage from "./RandomImage";
+import CurrentDateTime from "./CurrentDateTime";
 import { projects, writings } from "@/data/portfolio";
 
 export default function Hero() {
@@ -12,7 +13,7 @@ export default function Hero() {
     >
       <section id="hero" className="text-black dark:text-[#e4e4e4]">
         <p className="pb-5 text-xs text-gray-500 dark:text-gray-400">
-          personal terminal / 2026
+          <CurrentDateTime />
         </p>
         <Heading />
         <GameOfLifeToggle />
@@ -61,20 +62,6 @@ export default function Hero() {
             *{" "}
             <a
               className="hover:bg-yellow-400/75 border-b-2 border-dashed border-[cornflowerblue] dark:hover:bg-fuchsia-950"
-              href="https://github.com/bremsstrahlung-57/daemon"
-            >
-              Daemon
-            </a>
-            <a>
-              : a desktop ai companion built in Tauri, Rust. not another chatbot
-              wrapper. a assitant that actually feel like a human or something
-              like that.
-            </a>
-          </p>
-          <p className="pt-1 text-base text-gray-500 dark:text-gray-400">
-            *{" "}
-            <a
-              className="hover:bg-yellow-400/75 border-b-2 border-dashed border-[cornflowerblue] dark:hover:bg-fuchsia-950"
               href="https://github.com/bremsstrahlung-57/ptq-vs-qlora-calibration"
             >
               Confidence Without Competence
@@ -84,73 +71,76 @@ export default function Hero() {
               QoLora) affect the confidence of LLMs.
             </a>
           </p>
-          <a className="mb-2 mt-4 text-lg border-b-2 border-dashed border-black w-fit">
-            books i have read
-          </a>
-          <p className="pt-1 text-base text-gray-500 dark:text-gray-400">
-            <a
-              className="hover:bg-yellow-400/75 dark:hover:bg-fuchsia-950"
-              href="https://www.google.com/search?q=grokking+algorithms&ie=UTF-8"
-            >
-              Grokking Algorithms
-            </a>
-          </p>
-          <p className="pt-1 text-base text-gray-500 dark:text-gray-400">
-            <a
-              className="hover:bg-yellow-400/75 dark:hover:bg-fuchsia-950"
-              href="https://www.google.com/search?q=metamorphosis&ie=UTF-8"
-            >
-              Metamorphosis
-            </a>
-            ,{" "}
-            <a
-              className="hover:bg-yellow-400/75 dark:hover:bg-fuchsia-950"
-              href="https://www.google.com/search?q=the+invisible+man+hg+wells"
-            >
-              The Invisible Man
-            </a>
-            ,{" "}
-            <a
-              className="hover:bg-yellow-400/75 dark:hover:bg-fuchsia-950"
-              href="https://www.google.com/search?q=Vetala+Panchavimshati"
-            >
-              Vetala Panchavimshati
-            </a>
-            ,{" "}
-            <a
-              className="hover:bg-yellow-400/75 dark:hover:bg-fuchsia-950"
-              href="https://www.google.com/search?q=the+stranger+camus"
-            >
-              The Stranger
-            </a>
-            ,{" "}
-            <a
-              className="hover:bg-yellow-400/75 dark:hover:bg-fuchsia-950"
-              href="https://www.google.com/search?q=notes+from+underground"
-            >
-              Notes from Underground
-            </a>
-          </p>
         </div>
       </section>
 
       <ContentSection
-        eyebrow="selected"
+        eyebrow=""
         title="Projects"
-        description="a few worth a closer look."
+        description=""
         items={projects.slice(0, 3)}
         href="/projects"
         linkLabel="all projects"
       />
 
       <ContentSection
-        eyebrow="notes"
+        eyebrow=""
         title="Research & Writing"
-        description="three from the archive."
+        description=""
         items={writings.slice(0, 3)}
         href="/writing"
         linkLabel="all writing"
       />
+
+      <div className="flex flex-col pt-6">
+        <a className="mb-2 text-lg border-b-2 border-dashed border-black w-fit">
+          books i have read
+        </a>
+        <p className="pt-1 text-base text-gray-500 dark:text-gray-400">
+          <a
+            className="hover:bg-yellow-400/75 dark:hover:bg-fuchsia-950"
+            href="https://www.google.com/search?q=grokking+algorithms&ie=UTF-8"
+          >
+            Grokking Algorithms
+          </a>
+        </p>
+        <p className="pt-1 text-base text-gray-500 dark:text-gray-400">
+          <a
+            className="hover:bg-yellow-400/75 dark:hover:bg-fuchsia-950"
+            href="https://www.google.com/search?q=metamorphosis&ie=UTF-8"
+          >
+            Metamorphosis
+          </a>
+          ,{" "}
+          <a
+            className="hover:bg-yellow-400/75 dark:hover:bg-fuchsia-950"
+            href="https://www.google.com/search?q=the+invisible+man+hg+wells"
+          >
+            The Invisible Man
+          </a>
+          ,{" "}
+          <a
+            className="hover:bg-yellow-400/75 dark:hover:bg-fuchsia-950"
+            href="https://www.google.com/search?q=Vetala+Panchavimshati"
+          >
+            Vetala Panchavimshati
+          </a>
+          ,{" "}
+          <a
+            className="hover:bg-yellow-400/75 dark:hover:bg-fuchsia-950"
+            href="https://www.google.com/search?q=the+stranger+camus"
+          >
+            The Stranger
+          </a>
+          ,{" "}
+          <a
+            className="hover:bg-yellow-400/75 dark:hover:bg-fuchsia-950"
+            href="https://www.google.com/search?q=notes+from+underground"
+          >
+            Notes from Underground
+          </a>
+        </p>
+      </div>
 
       <div className="flex w-full justify-center pt-16 pb-4">
         <div className="w-72 border-t border-solid border-gray-300 dark:border-gray-700" />

@@ -7,14 +7,14 @@ export default function ProjectsPage() {
   return (
     <SiteShell>
       <ArchiveHeader
-        eyebrow="complete build log"
+        eyebrow=""
         title="Projects"
-        description="The full project archive, including the three highlighted builds from the homepage plus other things i have build."
+        description=""
       />
       <ContentSection
-        eyebrow={`${projects.length} entries indexed`}
-        title="All projects"
-        description="Systems, search, command-line tools, audio experiments, and web interfaces."
+        eyebrow=""
+        title=""
+        description=""
         items={projects}
       />
     </SiteShell>

@@ -19,7 +19,7 @@ export function ContentSection({
   linkLabel = "open archive",
 }: ContentSectionProps) {
   return (
-    <section className="pt-12">
+    <section className="pt-8">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs text-gray-500 dark:text-gray-400">{eyebrow}</p>

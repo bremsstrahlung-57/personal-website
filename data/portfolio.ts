@@ -7,6 +7,13 @@ export type PortfolioItem = {
 
 export const projects: PortfolioItem[] = [
   {
+    title: "Daemon",
+    href: "https://github.com/bremsstrahlung-57/daemon",
+    description:
+      "A proactive human-like desktop AI companion.",
+    meta: "tauri · rust · ai",
+  },
+  {
     title: "Lodestone",
     href: "https://github.com/bremsstrahlung-57/lodestone",
     description: "A local-first semantic search engine for your own documents.",
