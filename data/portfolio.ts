@@ -21,7 +21,7 @@ export const projects: PortfolioItem[] = [
   },
   {
     title: "CNN compression for edge deployment",
-    href: "https://github.com/bremsstrahlung-57/practicum-project",
+    href: "https://github.com/bremsstrahlung-57/resnet18-compression",
     description: "Compression of CNN for edge deployment.",
     meta: "ml systems · quantization",
   },
