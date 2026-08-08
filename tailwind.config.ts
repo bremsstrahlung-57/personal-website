@@ -10,12 +10,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        black: {
-          DEFAULT: '#000',
-          100: '#111114',
-        }
-        // background: "var(--background)",
-        // foreground: "var(--foreground)",
+        page: "var(--gb-page)",
+        surface: "var(--gb-surface)",
+        ink: "var(--gb-ink)",
+        muted: "var(--gb-muted)",
+        faint: "var(--gb-faint)",
+        line: "var(--gb-line)",
+        accent: "var(--gb-accent)",
+        "accent-soft": "var(--gb-accent-soft)",
       },
     },
   },

@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
 // import { Geist, Geist_Mono } from "next/font/google";
-import { JetBrains_Mono, Sixtyfour } from "next/font/google";
+import { IBM_Plex_Mono } from "next/font/google";
 
 import "./globals.css";
 
-const geistSans = JetBrains_Mono({
-  variable: "--font-geist-sans",
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
   subsets: ["latin"],
-});
-
-const geistMono = JetBrains_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-const sixtyFour = Sixtyfour({
-  variable: "--font-sixty-four",
-  subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -23,7 +15,7 @@ export const metadata: Metadata = {
     icon: "smile.jpg",
   },
   title: "bremsstrahlung",
-  description: "better days are coming",
+  description: "Bottom Text",
 };
 
 export default function RootLayout({
@@ -34,7 +26,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${sixtyFour.variable} antialiased bg-white dark:bg-[#111] text-black dark:text-[#e4e4e4] transition-colors duration-300`}
+        className={`${ibmPlexMono.variable} antialiased bg-page text-ink transition-colors duration-300`}
       >
         {children}
       </body>

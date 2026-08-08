@@ -8,30 +8,55 @@ html {
     min-height: 100%;
 }
 
+:root {
+    --gb-page: #f9f5d7;
+    --gb-surface: #fbf1c7;
+    --gb-ink: #282828;
+    --gb-muted: #665c54;
+    --gb-faint: #928374;
+    --gb-line: #d9d0b3;
+    --gb-accent: #458588;
+    --gb-accent-soft: #f3d6a3;
+    color-scheme: light;
+}
+
+.dark {
+    --gb-page: #1d2021;
+    --gb-surface: #282828;
+    --gb-ink: #ebdbb2;
+    --gb-muted: #928374;
+    --gb-faint: #a89984;
+    --gb-line: #504945;
+    --gb-accent: #83a598;
+    --gb-accent-soft: #4f3a4d;
+    color-scheme: dark;
+}
+
 body {
     min-height: 100vh;
     margin: 0;
     overflow-x: hidden;
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--font-ibm-plex-mono), "IBM Plex Mono", monospace;
     font-weight: 400;
+    background-color: var(--gb-page);
     transition:
         background-color 0.3s,
         color 0.3s;
 }
 
 .button {
-    color: #090909;
+    color: var(--gb-ink);
     padding: 0.7em 1.5em;
     border-radius: 1px;
     background: transparent;
     cursor: pointer;
-    border: 3px dashed #000000;
+    border: 3px dashed var(--gb-ink);
     transition: all 0.2s ease-in-out;
 }
 
 .dark .button {
-    color: #e4e4e4;
-    border-color: #ffffff;
+    color: var(--gb-ink);
+    border-color: var(--gb-ink);
 }
 
 .button:hover {
@@ -57,15 +82,15 @@ body {
 }
 
 .cornFlowerBlue {
-    color: cornflowerblue;
+    color: var(--gb-accent);
 }
 
 .cornFlowerBlue:hover {
-    color: #0066cc;
+    color: var(--gb-accent);
 }
 
 .cornFlowerBlueBorder {
-    border-color: cornflowerblue;
+    border-color: var(--gb-accent);
 }
 
 body {
@@ -102,10 +127,10 @@ body::-webkit-scrollbar-thumb {
 .switch {
     --switch_width: 2em;
     --switch_height: 1em;
-    --thumb_color: #e8e8e8;
-    --track_color: #e8e8e8;
-    --track_active_color: #888;
-    --outline_color: #000;
+    --thumb_color: var(--gb-surface);
+    --track_color: var(--gb-line);
+    --track_active_color: var(--gb-accent);
+    --outline_color: var(--gb-ink);
     font-size: 17px;
     position: relative;
     display: inline-block;
@@ -114,10 +139,10 @@ body::-webkit-scrollbar-thumb {
 }
 
 .dark .switch {
-    --thumb_color: #555;
-    --track_color: #555;
-    --track_active_color: #888;
-    --outline_color: #fff;
+    --thumb_color: var(--gb-surface);
+    --track_color: var(--gb-line);
+    --track_active_color: var(--gb-accent);
+    --outline_color: var(--gb-ink);
 }
 
 .switch input {

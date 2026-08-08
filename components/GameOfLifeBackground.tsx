@@ -77,8 +77,8 @@ export function GameOfLifeBackground() {
       if (time - lastFrame >= FRAME_MS) {
         context.clearRect(0, 0, window.innerWidth, window.innerHeight);
         context.fillStyle = document.documentElement.classList.contains("dark")
-          ? "rgba(228, 228, 228, 0.16)"
-          : "rgba(0, 0, 0, 0.12)";
+          ? "rgba(235, 219, 178, 0.16)"
+          : "rgba(40, 40, 40, 0.12)";
 
         for (let y = 0; y < rows; y += 1) {
           for (let x = 0; x < columns; x += 1) {
@@ -123,7 +123,7 @@ export function GameOfLifeBackground() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 bg-white opacity-45 dark:bg-[#111] dark:opacity-35"
+      className="pointer-events-none fixed inset-0 -z-10 opacity-45"
     />
   );
 }
