@@ -1,9 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 
 export function GameOfLifeToggle() {
   const [isPaused, setIsPaused] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const toggle = () => {
     setIsPaused((paused) => {
@@ -15,14 +21,20 @@ export function GameOfLifeToggle() {
     });
   };
 
-  return (
+  const button = (
     <button
       type="button"
       aria-pressed={isPaused}
       onClick={toggle}
-      className="button mt-6 bg-surface/80 px-3 py-2 text-xs backdrop-blur-sm text-ink"
+      className="button fixed bottom-[67px] right-5 z-40 bg-surface/80 px-3 py-2 text-xs shadow-md backdrop-blur-sm text-ink sm:right-8"
     >
       {isPaused ? "play life" : "pause life"}
     </button>
   );
+
+  if (!mounted) {
+    return null;
+  }
+
+  return createPortal(button, document.body);
 }

@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 
 const messages = [
+  "Bremsstrahlung is radiation emitted when a charged particle, usually an electron, is accelerated or decelerated by another charged particle’s electric field.",
   "the vibes were miscalibrated",
   "you are still here, which is not nothing",
   "what is the good life?",
@@ -233,6 +234,7 @@ const messages = [
   "halcyon",
   "do you want me to add this line or you're pointing to somethine else?",
   "vellichor",
+  "69",
   "we are so back allegedly",
   "bananas are slightly radioactive",
   "absquatulate",
@@ -438,7 +440,7 @@ const Heading = () => {
   }
 
   return (
-    <div>
+    <div className="flex w-full justify-center text-center">
       <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight">
         <button
           onClick={openDialog}
