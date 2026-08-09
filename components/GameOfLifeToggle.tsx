@@ -2,23 +2,26 @@
 
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
+import {
+  initGameOfLifeState,
+  isGameOfLifePaused,
+  setGameOfLifePaused,
+} from "@/lib/gameOfLife";
 
 export function GameOfLifeToggle() {
   const [isPaused, setIsPaused] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    initGameOfLifeState();
+    setIsPaused(isGameOfLifePaused());
     setMounted(true);
   }, []);
 
   const toggle = () => {
-    setIsPaused((paused) => {
-      const nextPaused = !paused;
-      window.dispatchEvent(
-        new CustomEvent("game-of-life:pause-change", { detail: nextPaused }),
-      );
-      return nextPaused;
-    });
+    const nextPaused = !isPaused;
+    setIsPaused(nextPaused);
+    setGameOfLifePaused(nextPaused);
   };
 
   const button = (

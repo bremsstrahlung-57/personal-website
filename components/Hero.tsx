@@ -1,5 +1,4 @@
 import { ContentSection } from "./ContentSection";
-import { GameOfLifeToggle } from "./GameOfLifeToggle";
 import Heading from "./heading";
 import RandomImage from "./RandomImage";
 import CurrentDateTime from "./CurrentDateTime";
@@ -16,7 +15,6 @@ export default function Hero() {
           <CurrentDateTime />
         </p>
         <Heading />
-        <GameOfLifeToggle />
         <p className="max-w-2xl pt-6 text-sm italic leading-7 text-muted">
           The uncertainty ends when you act. Until then, you&apos;re just
           torturing yourself with possibilities.

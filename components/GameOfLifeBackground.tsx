@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { isGameOfLifePaused } from "@/lib/gameOfLife";
 
 const CELL_SIZE = 14;
 const FRAME_MS = 140;
@@ -12,6 +13,8 @@ export function GameOfLifeBackground() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+
+    isPausedRef.current = isGameOfLifePaused();
 
     const context = canvas.getContext("2d");
     if (!context) return;
