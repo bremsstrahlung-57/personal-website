@@ -445,7 +445,6 @@ const Heading = () => {
         <button
           onClick={openDialog}
           className="button cornFlowerBlueBorder font-extrabold inline-block px-6 py-3"
-          id="hero"
         >
           Sagar Sharma
         </button>

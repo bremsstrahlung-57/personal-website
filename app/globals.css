@@ -13,9 +13,9 @@ html {
     --gb-surface: #fbf1c7;
     --gb-ink: #282828;
     --gb-muted: #665c54;
-    --gb-faint: #928374;
+    --gb-faint: #75695b;
     --gb-line: #d9d0b3;
-    --gb-accent: #458588;
+    --gb-accent: #3a7280;
     --gb-accent-soft: #f3d6a3;
     color-scheme: light;
 }
@@ -24,7 +24,7 @@ html {
     --gb-page: #1d2021;
     --gb-surface: #282828;
     --gb-ink: #ebdbb2;
-    --gb-muted: #928374;
+    --gb-muted: #948577;
     --gb-faint: #a89984;
     --gb-line: #504945;
     --gb-accent: #83a598;

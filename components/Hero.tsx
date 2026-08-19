@@ -34,21 +34,21 @@ export default function Hero() {
           <p className="pt-1 text-base text-muted">
             * learning: llms(
             <a
-              className="hover:bg-accent-soft border-b-2 border-dashed border-accent"
+              className="inline-block min-h-6 hover:bg-accent-soft border-b-2 border-dashed border-accent"
               href="https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ"
             >
               karpathy playlist
             </a>{" "}
             and{" "}
             <a
-              className="hover:bg-accent-soft border-b-2 border-dashed border-accent"
+              className="inline-block min-h-6 hover:bg-accent-soft border-b-2 border-dashed border-accent"
               href="https://cs336.stanford.edu/"
             >
               cs336
             </a>
             ) and gpu kernels(
             <a
-              className="hover:bg-accent-soft border-b-2 border-dashed border-accent"
+              className="inline-block min-h-6 hover:bg-accent-soft border-b-2 border-dashed border-accent"
               href="https://www.google.com/search?q=pmpp+book&ie=UTF-8"
             >
               pmpp
@@ -59,7 +59,7 @@ export default function Hero() {
           <p className="pt-1 text-base text-muted">
             *{" "}
             <a
-              className="hover:bg-accent-soft border-b-2 border-dashed border-accent"
+              className="inline-block min-h-6 hover:bg-accent-soft border-b-2 border-dashed border-accent"
               href="https://github.com/bremsstrahlung-57/ptq-vs-qlora-calibration"
             >
               Confidence Without Competence
@@ -96,7 +96,7 @@ export default function Hero() {
         </a>
         <p className="pt-1 text-base text-muted">
           <a
-            className="hover:bg-accent-soft"
+            className="inline-block min-h-6 hover:bg-accent-soft"
             href="https://www.google.com/search?q=grokking+algorithms&ie=UTF-8"
           >
             Grokking Algorithms
@@ -104,42 +104,42 @@ export default function Hero() {
         </p>
         <p className="pt-1 text-base text-muted">
           <a
-            className="hover:bg-accent-soft"
+            className="inline-block min-h-6 hover:bg-accent-soft"
             href="https://www.google.com/search?q=metamorphosis&ie=UTF-8"
           >
             Metamorphosis
           </a>
           ,{" "}
           <a
-            className="hover:bg-accent-soft"
+            className="inline-block min-h-6 hover:bg-accent-soft"
             href="https://www.google.com/search?q=the+invisible+man+hg+wells"
           >
             The Invisible Man
           </a>
           ,{" "}
           <a
-            className="hover:bg-accent-soft"
+            className="inline-block min-h-6 hover:bg-accent-soft"
             href="https://www.google.com/search?q=Vetala+Panchavimshati"
           >
             Vetala Panchavimshati
           </a>
           ,{" "}
           <a
-            className="hover:bg-accent-soft"
+            className="inline-block min-h-6 hover:bg-accent-soft"
             href="https://www.google.com/search?q=the+stranger+camus"
           >
             The Stranger
           </a>
           ,{" "}
           <a
-            className="hover:bg-accent-soft"
+            className="inline-block min-h-6 hover:bg-accent-soft"
             href="https://www.google.com/search?q=notes+from+underground"
           >
             Notes from Underground
           </a>
           ,{" "}
           <a
-            className="hover:bg-accent-soft"
+            className="inline-block min-h-6 hover:bg-accent-soft"
             href="https://www.google.com/search?q=white+nights"
           >
             White Nights
