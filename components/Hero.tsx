@@ -26,50 +26,6 @@ export default function Hero() {
         <p className="pt-1 text-base text-muted">
           python · c++ · c · rust
         </p>
-
-        <div className="pt-6 flex flex-col">
-          <a className="mb-2 text-lg border-b-2 border-dashed border-ink w-fit">
-            what i am upto
-          </a>
-          <p className="pt-1 text-base text-muted">
-            * learning: llms(
-            <a
-              className="inline-block min-h-6 hover:bg-accent-soft border-b-2 border-dashed border-accent"
-              href="https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ"
-            >
-              karpathy playlist
-            </a>{" "}
-            and{" "}
-            <a
-              className="inline-block min-h-6 hover:bg-accent-soft border-b-2 border-dashed border-accent"
-              href="https://cs336.stanford.edu/"
-            >
-              cs336
-            </a>
-            ) and gpu kernels(
-            <a
-              className="inline-block min-h-6 hover:bg-accent-soft border-b-2 border-dashed border-accent"
-              href="https://www.google.com/search?q=pmpp+book&ie=UTF-8"
-            >
-              pmpp
-            </a>
-            )
-          </p>
-
-          <p className="pt-1 text-base text-muted">
-            *{" "}
-            <a
-              className="inline-block min-h-6 hover:bg-accent-soft border-b-2 border-dashed border-accent"
-              href="https://github.com/bremsstrahlung-57/ptq-vs-qlora-calibration"
-            >
-              Confidence Without Competence
-            </a>
-            <a>
-              : researching on does finetuning and quantization pipeline (PTQ vs
-              QLoRa) affect the confidence of LLMs.
-            </a>
-          </p>
-        </div>
       </section>
 
       <ContentSection
