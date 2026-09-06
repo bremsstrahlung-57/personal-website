@@ -66,11 +66,9 @@ const RandomImage = () => {
     };
 
     void loadImages();
-    const intervalId = window.setInterval(changeImage, 5000);
 
     return () => {
       isMounted = false;
-      window.clearInterval(intervalId);
       if (animationFrameRef.current !== null) {
         window.cancelAnimationFrame(animationFrameRef.current);
       }
@@ -78,30 +76,38 @@ const RandomImage = () => {
         window.clearTimeout(transitionTimeoutRef.current);
       }
     };
-  }, [changeImage]);
+  }, []);
 
   if (!imageSrc) return null;
 
   return (
     <div className="flex justify-center pt-8 pb-6 animate-in fade-in duration-1000">
-      <div className="grid max-w-full">
-        {previousImageSrc && (
-          /* eslint-disable-next-line @next/next/no-img-element */
+      <button
+        type="button"
+        aria-label="Show another image"
+        title="Click to show another image"
+        onClick={changeImage}
+        className="group relative block max-w-full border-0 bg-transparent p-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      >
+        <div className="grid max-w-full transition-transform duration-300 group-hover:scale-[1.02]">
+          {previousImageSrc && (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={previousImageSrc}
+              alt=""
+              aria-hidden="true"
+              className={`col-start-1 row-start-1 max-w-full object-contain transition-opacity duration-700 ease-in-out ${isTransitioning ? "opacity-0" : "opacity-100"}`}
+            />
+          )}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={previousImageSrc}
+            src={imageSrc}
             alt=""
-            aria-hidden="true"
-            className={`col-start-1 row-start-1 max-w-full object-contain transition-opacity duration-700 ease-in-out ${isTransitioning ? "opacity-0" : "opacity-100"}`}
+            className={`col-start-1 row-start-1 max-w-full object-contain transition-opacity duration-700 ease-in-out ${previousImageSrc && !isTransitioning ? "opacity-0" : "opacity-100"}`}
           />
-        )}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={imageSrc}
-          alt=""
-          className={`col-start-1 row-start-1 max-w-full cursor-pointer object-contain transition-opacity duration-700 ease-in-out ${previousImageSrc && !isTransitioning ? "opacity-0" : "opacity-100"}`}
-          onClick={changeImage}
-        />
-      </div>
+        </div>
+
+      </button>
     </div>
   );
 };

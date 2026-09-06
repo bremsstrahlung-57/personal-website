@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono } from "next/font/google";
 
 import "./globals.css";
+import { GameOfLifeBackground } from "@/components/GameOfLifeBackground";
 
 const ibmPlexMono = IBM_Plex_Mono({
   variable: "--font-ibm-plex-mono",
@@ -28,6 +29,7 @@ export default function RootLayout({
       <body
         className={`${ibmPlexMono.variable} antialiased bg-page text-ink transition-colors duration-300`}
       >
+        <GameOfLifeBackground />
         {children}
       </body>
     </html>
