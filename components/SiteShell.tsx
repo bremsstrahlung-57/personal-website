@@ -10,11 +10,19 @@ type SiteShellProps = {
 
 export function SiteShell({ children }: SiteShellProps) {
   return (
-    <main className="relative min-h-screen overflow-hidden px-5 pb-28 pt-8 text-ink sm:px-10">
-
+    <main
+      id="main"
+      className="relative min-h-screen overflow-hidden px-5 pb-28 pt-8 text-ink sm:px-10"
+    >
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-surface focus:px-3 focus:py-2 focus:text-sm focus:text-ink"
+      >
+        skip to content
+      </a>
       <GameOfLifeToggle />
       <div className="mx-auto w-full max-w-5xl">
-        <nav className="mb-8 flex items-center justify-between text-xs text-muted sm:text-sm">
+        <nav aria-label="primary" className="mb-8 flex items-center justify-between text-xs text-muted sm:text-sm">
           <Link
             href="/"
             className="transition-colors hover:text-ink"
@@ -36,7 +44,7 @@ export function SiteShell({ children }: SiteShellProps) {
             </Link>
           </div>
         </nav>
-        {children}
+        <div id="content">{children}</div>
       </div>
       <Footer />
     </main>

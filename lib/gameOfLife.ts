@@ -5,7 +5,12 @@ let paused = false;
 
 export function initGameOfLifeState() {
   if (typeof window === "undefined") return;
-  paused = window.localStorage.getItem(GAME_OF_LIFE_PAUSED_KEY) === "1";
+  const stored = window.localStorage.getItem(GAME_OF_LIFE_PAUSED_KEY);
+  // Respect reduced-motion until the visitor makes an explicit choice.
+  paused =
+    stored === null
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : stored === "1";
 }
 
 export function isGameOfLifePaused() {

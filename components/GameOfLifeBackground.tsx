@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { isGameOfLifePaused } from "@/lib/gameOfLife";
+import { initGameOfLifeState, isGameOfLifePaused } from "@/lib/gameOfLife";
 
 const CELL_SIZE = 14;
 const FRAME_MS = 140;
@@ -14,12 +14,15 @@ export function GameOfLifeBackground() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    initGameOfLifeState();
     isPausedRef.current = isGameOfLifePaused();
 
     const context = canvas.getContext("2d");
     if (!context) return;
 
     let animationFrame = 0;
+    let running = false;
+    let needsRedraw = true;
     let lastFrame = 0;
     let columns = 0;
     let rows = 0;
@@ -76,49 +79,79 @@ export function GameOfLifeBackground() {
       grid = next;
     };
 
-    const draw = (time: number) => {
-      if (time - lastFrame >= FRAME_MS) {
-        context.clearRect(0, 0, window.innerWidth, window.innerHeight);
-        context.fillStyle = document.documentElement.classList.contains("dark")
-          ? "rgba(235, 219, 178, 0.16)"
-          : "rgba(40, 40, 40, 0.12)";
+    const render = () => {
+      context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      context.fillStyle = document.documentElement.classList.contains("dark")
+        ? "rgba(235, 219, 178, 0.07)"
+        : "rgba(40, 40, 40, 0.12)";
 
-        for (let y = 0; y < rows; y += 1) {
-          for (let x = 0; x < columns; x += 1) {
-            if (grid[y * columns + x] === 1) {
-              context.fillRect(
-                x * CELL_SIZE,
-                y * CELL_SIZE,
-                CELL_SIZE - 2,
-                CELL_SIZE - 2,
-              );
-            }
+      for (let y = 0; y < rows; y += 1) {
+        for (let x = 0; x < columns; x += 1) {
+          if (grid[y * columns + x] === 1) {
+            context.fillRect(
+              x * CELL_SIZE,
+              y * CELL_SIZE,
+              CELL_SIZE - 2,
+              CELL_SIZE - 2,
+            );
           }
         }
+      }
+    };
 
-        if (!isPausedRef.current) {
-          step();
-        }
-
+    // Loop only runs while the simulation is playing and the tab is visible.
+    const draw = (time: number) => {
+      if (time - lastFrame >= FRAME_MS) {
+        render();
+        step();
+        needsRedraw = false;
         lastFrame = time;
       }
 
       animationFrame = requestAnimationFrame(draw);
     };
 
-    resize();
-    animationFrame = requestAnimationFrame(draw);
-    const updatePaused = (event: Event) => {
-      isPausedRef.current = (event as CustomEvent<boolean>).detail;
+    const sync = () => {
+      const shouldRun = !isPausedRef.current && !document.hidden;
+
+      if (shouldRun && !running) {
+        running = true;
+        animationFrame = requestAnimationFrame(draw);
+      } else if (!shouldRun && running) {
+        running = false;
+        cancelAnimationFrame(animationFrame);
+      }
+
+      if (!running && needsRedraw) {
+        render();
+        needsRedraw = false;
+      }
     };
 
-    window.addEventListener("resize", resize);
+    const onResize = () => {
+      resize();
+      needsRedraw = true;
+      sync();
+    };
+
+    const updatePaused = (event: Event) => {
+      isPausedRef.current = (event as CustomEvent<boolean>).detail;
+      sync();
+    };
+
+    resize();
+    sync();
+
+    window.addEventListener("resize", onResize);
     window.addEventListener("game-of-life:pause-change", updatePaused);
+    document.addEventListener("visibilitychange", sync);
 
     return () => {
+      running = false;
       cancelAnimationFrame(animationFrame);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("game-of-life:pause-change", updatePaused);
+      document.removeEventListener("visibilitychange", sync);
     };
   }, []);
 

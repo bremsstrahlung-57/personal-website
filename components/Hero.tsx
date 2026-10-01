@@ -2,6 +2,7 @@ import { ContentSection } from "./ContentSection";
 import Heading from "./heading";
 import RandomImage from "./RandomImage";
 import CurrentDateTime from "./CurrentDateTime";
+import CommitGraph from "./CommitGraph";
 import { projects, writings } from "@/data/portfolio";
 
 export default function Hero() {
@@ -27,6 +28,8 @@ export default function Hero() {
           python · c++ · c · rust
         </p>
       </section>
+
+      <CommitGraph />
 
       <ContentSection
         eyebrow=""
