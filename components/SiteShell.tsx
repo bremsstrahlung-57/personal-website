@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import Footer from "./Footer";
 
+import { CommandPaletteTrigger } from "./CommandPalette";
 import { GameOfLifeToggle } from "./GameOfLifeToggle";
 
 type SiteShellProps = {
@@ -42,6 +43,7 @@ export function SiteShell({ children }: SiteShellProps) {
             >
               writing
             </Link>
+            <CommandPaletteTrigger />
           </div>
         </nav>
         <div id="content">{children}</div>

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import {
+  GAME_OF_LIFE_EVENT,
   initGameOfLifeState,
   isGameOfLifePaused,
   setGameOfLifePaused,
@@ -16,6 +17,11 @@ export function GameOfLifeToggle() {
     initGameOfLifeState();
     setIsPaused(isGameOfLifePaused());
     setMounted(true);
+
+    const sync = (event: Event) =>
+      setIsPaused((event as CustomEvent<boolean>).detail);
+    window.addEventListener(GAME_OF_LIFE_EVENT, sync);
+    return () => window.removeEventListener(GAME_OF_LIFE_EVENT, sync);
   }, []);
 
   const toggle = () => {

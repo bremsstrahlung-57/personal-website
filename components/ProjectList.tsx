@@ -1,5 +1,6 @@
 import { projects } from "@/data/portfolio";
 import { ProjectMedia } from "./ProjectMedia";
+import { RepoStats } from "./RepoStats";
 
 export function ProjectList() {
   return (
@@ -16,6 +17,7 @@ export function ProjectList() {
             </a>
             <span className="text-xs text-faint"> — {project.meta}</span>
             <p className="mb-2 text-[14px] text-faint">{project.description}</p>
+            <RepoStats href={project.href} />
             <ProjectMedia projectTitle={project.title} />
           </li>
         ))}

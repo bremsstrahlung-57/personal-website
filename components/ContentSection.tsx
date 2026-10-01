@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { PortfolioItem } from "@/data/portfolio";
+import { RepoStats } from "./RepoStats";
 
 type ContentSectionProps = {
   title: string;
@@ -8,6 +9,7 @@ type ContentSectionProps = {
   items: PortfolioItem[];
   href?: string;
   linkLabel?: string;
+  showRepoStats?: boolean;
 };
 
 export function ContentSection({
@@ -17,6 +19,7 @@ export function ContentSection({
   items,
   href,
   linkLabel = "open archive",
+  showRepoStats = false,
 }: ContentSectionProps) {
   return (
     <section className="pt-8">
@@ -57,6 +60,7 @@ export function ContentSection({
             <p className="mb-2 text-[14px] text-faint">
               {item.description}
             </p>
+            {showRepoStats ? <RepoStats href={item.href} /> : null}
           </li>
         ))}
       </ol>

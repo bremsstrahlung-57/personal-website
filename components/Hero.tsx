@@ -9,7 +9,7 @@ export default function Hero() {
   return (
     <div
       id="out"
-      className="m-0 border-0 p-0 backdrop-blur-[2px] md:m-12 md:border-4 md:border-dashed md:border-ink md:p-16"
+      className="m-0 border-0 p-0 backdrop-blur-[2px] md:border-4 md:border-dashed md:border-ink md:p-16"
     >
       <section id="hero" className="text-ink">
         <p className="pb-5 text-xs text-muted">
@@ -38,6 +38,7 @@ export default function Hero() {
         items={projects.slice(0, 3)}
         href="/projects"
         linkLabel="all projects"
+        showRepoStats
       />
 
       <ContentSection
