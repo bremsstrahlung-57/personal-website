@@ -13,7 +13,6 @@ type ProjectMediaItem = {
 const mediaByProject: Record<string, ProjectMediaItem[]> = {
   Daemon: [
     { title: "Daemon", type: "video", src: "/projects/daemon1.mp4" },
-    { title: "Daemon preview", type: "image", src: "/projects/daemon3.jpg" },
   ],
   GETrekt: [
     { title: "GETrekt", type: "video", src: "/projects/getrekt.mp4" },
@@ -27,7 +26,7 @@ const mediaByProject: Record<string, ProjectMediaItem[]> = {
   music_playr: [
     { title: "music_playr", type: "image", src: "/projects/music_playr.png" },
   ],
-  Sunny: [{ title: "Sunny", type: "image", src: "/projects/sunny.jpg" }],
+  Sunny: [{ title: "Sunny", type: "image", src: "/projects/sunny.png" }],
 };
 
 type ProjectMediaProps = {
