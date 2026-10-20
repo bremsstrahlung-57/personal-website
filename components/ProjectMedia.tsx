@@ -99,13 +99,13 @@ export function ProjectMedia({ projectTitle }: ProjectMediaProps) {
 
   return (
     <>
-      <div className="mt-4 grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="mt-4 grid max-w-md grid-cols-1 gap-3">
         {media.map((item) => (
           <figure key={item.src} className="overflow-hidden border border-line bg-surface">
             <button
               type="button"
               aria-label={`Open ${item.title} for a closer look`}
-              title="Open for a closer look"
+
               onClick={() => openMedia(item)}
               className="group block w-full cursor-zoom-in border-0 bg-transparent p-0 text-left"
             >
@@ -132,7 +132,7 @@ export function ProjectMedia({ projectTitle }: ProjectMediaProps) {
                 )}
               </div>
             </button>
-            <figcaption className="px-3 py-2 text-sm text-muted">{item.title}</figcaption>
+
           </figure>
         ))}
       </div>

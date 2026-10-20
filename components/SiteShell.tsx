@@ -4,6 +4,7 @@ import Footer from "./Footer";
 
 import { CommandPaletteTrigger } from "./CommandPalette";
 import { GameOfLifeToggle } from "./GameOfLifeToggle";
+import { BackToTop } from "./BackToTop";
 
 type SiteShellProps = {
   children: ReactNode;
@@ -22,6 +23,7 @@ export function SiteShell({ children }: SiteShellProps) {
         skip to content
       </a>
       <GameOfLifeToggle />
+      <BackToTop />
       <div className="mx-auto w-full max-w-5xl">
         <nav aria-label="primary" className="mb-8 flex items-center justify-between text-xs text-muted sm:text-sm">
           <Link

@@ -13,11 +13,17 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000",
+  ),
   icons: {
-    icon: "smile.jpg",
+    icon: "/favicon.jpg",
   },
   title: "bremsstrahlung",
-  description: "Bottom Text",
+  description:
+    "Sagar Sharma: third-year engineering student working on AI, systems and the web. Projects, research and writing.",
 };
 
 export default function RootLayout({
@@ -26,7 +32,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* fixed: apply saved theme before paint so dark-mode visitors never see a light flash */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark");if(localStorage.getItem("crt")==="1")document.documentElement.classList.add("crt")}catch(e){}',
+          }}
+        />
+      </head>
       <body
         className={`${ibmPlexMono.variable} antialiased bg-page text-ink transition-colors duration-300`}
       >

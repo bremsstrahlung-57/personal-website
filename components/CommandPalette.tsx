@@ -17,6 +17,7 @@ export function CommandPaletteTrigger() {
       type="button"
       aria-label="open command palette"
       onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
+      title="Ctrl K, or press /"
       className="hidden rounded border border-line px-2 py-1 sm:inline-block text-[10px] text-muted transition-colors hover:border-muted hover:text-ink"
     >
       Ctrl K
@@ -40,9 +41,9 @@ export function CommandPalette() {
   const commands = useMemo<Command[]>(() => {
     const external = (url: string) => () => window.open(url, "_blank", "noopener");
     return [
-      { id: "home", label: "go home", hint: "/", run: () => router.push("/") },
-      { id: "projects", label: "go to projects", hint: "/projects", run: () => router.push("/projects") },
-      { id: "writing", label: "go to writing", hint: "/writing", run: () => router.push("/writing") },
+      { id: "home", label: "go home", hint: "/ · g h", run: () => router.push("/") },
+      { id: "projects", label: "go to projects", hint: "/projects · g p", run: () => router.push("/projects") },
+      { id: "writing", label: "go to writing", hint: "/writing · g w", run: () => router.push("/writing") },
       {
         id: "theme",
         label: "toggle dark mode",
@@ -58,6 +59,15 @@ export function CommandPalette() {
         label: "toggle game of life",
         hint: "background",
         run: () => setGameOfLifePaused(!isGameOfLifePaused()),
+      },
+      {
+        id: "crt",
+        label: "toggle crt scanlines",
+        hint: "display",
+        run: () => {
+          const on = document.documentElement.classList.toggle("crt");
+          localStorage.setItem("crt", on ? "1" : "0");
+        },
       },
       { id: "github", label: "open github", hint: "external", run: external("https://github.com/bremsstrahlung-57") },
       { id: "twitter", label: "open twitter/x", hint: "external", run: external("https://x.com/sagar0x5") },
@@ -75,6 +85,32 @@ export function CommandPalette() {
   }, [commands, query]);
 
   useEffect(() => {
+    // "g" then p / w / h within a second jumps between pages.
+    const goTo: Record<string, string> = { p: "/projects", w: "/writing", h: "/" };
+    let armedUntil = 0;
+    const onGo = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        event.ctrlKey || event.metaKey || event.altKey ||
+        target?.isContentEditable ||
+        ["INPUT", "TEXTAREA", "SELECT"].includes(target?.tagName ?? "") ||
+        document.querySelector('[role="dialog"]')
+      ) {
+        return;
+      }
+      const key = event.key.toLowerCase();
+      if (Date.now() < armedUntil && goTo[key]) {
+        armedUntil = 0;
+        event.preventDefault();
+        router.push(goTo[key]);
+      } else if (key === "g") {
+        armedUntil = Date.now() + 1000;
+      } else {
+        armedUntil = 0;
+      }
+    };
+    window.addEventListener("keydown", onGo);
+
     const openPalette = () => {
       returnFocus.current = document.activeElement as HTMLElement | null;
       setQuery("");
@@ -100,10 +136,11 @@ export function CommandPalette() {
     window.addEventListener("keydown", onKey);
     window.addEventListener(OPEN_EVENT, openPalette);
     return () => {
+      window.removeEventListener("keydown", onGo);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener(OPEN_EVENT, openPalette);
     };
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
@@ -219,7 +256,7 @@ export function CommandPalette() {
           )}
         </ul>
         <div className="flex items-center justify-between border-t border-line px-4 py-2 text-[10px] text-muted">
-          <span>Navigate commands</span>
+          <span>g then p / w / h jumps to a page</span>
           <span className="flex items-center gap-2">
             <span>
               <kbd className="rounded-sm border border-line bg-page px-1 py-0.5">↑</kbd>{" "}

@@ -344,15 +344,33 @@ const Heading = () => {
   const [viewState, setViewState] = useState<"normal" | "dialog" | "minimized">(
     "normal",
   );
-  const [dialogMessage, setDialogMessage] = useState("");
+  const [history, setHistory] = useState<string[]>([]);
+  const [position, setPosition] = useState(0);
+  const dialogMessage = history[position] ?? "";
   const [iconSrc, setIconSrc] = useState("smile.jpg");
 
-  const getNewMessage = () => {
-    setDialogMessage(messages[Math.floor(Math.random() * messages.length)]);
+  const pickMessage = () => {
+    let next = dialogMessage;
+    while (next === dialogMessage) {
+      next = messages[Math.floor(Math.random() * messages.length)];
+    }
+    return next;
   };
 
+  const showNext = () => {
+    if (position < history.length - 1) {
+      setPosition(position + 1);
+      return;
+    }
+    setHistory([...history, pickMessage()]);
+    setPosition(history.length);
+  };
+
+  const showPrevious = () => setPosition((p) => Math.max(0, p - 1));
+
   const openDialog = () => {
-    getNewMessage();
+    setHistory([...history, pickMessage()]);
+    setPosition(history.length);
     setViewState("dialog");
   };
 
@@ -419,12 +437,25 @@ const Heading = () => {
                 {dialogMessage}
               </p>
             </div>
-            <div className="flex justify-center gap-4 mt-6 mb-4">
+            <p
+              aria-live="polite"
+              style={{ margin: 0, fontSize: "14px", textAlign: "center" }}
+            >
+              message {position + 1} of {history.length}
+            </p>
+            <div className="flex flex-wrap justify-center gap-3 mt-4 mb-4">
               <button
-                onClick={getNewMessage}
+                onClick={showPrevious}
+                disabled={position === 0}
                 style={{ minWidth: 90, fontSize: "16px", padding: "4px 8px" }}
               >
-                OK
+                &lt; Prev
+              </button>
+              <button
+                onClick={showNext}
+                style={{ minWidth: 90, fontSize: "16px", padding: "4px 8px" }}
+              >
+                Next &gt;
               </button>
               <button
                 onClick={() => setViewState("normal")}

@@ -18,6 +18,7 @@ export default function WritingPage() {
           title=""
           description=""
           items={writings}
+          showDates
         />
       </ContentFrame>
     </SiteShell>
