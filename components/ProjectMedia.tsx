@@ -29,6 +29,53 @@ const mediaByProject: Record<string, ProjectMediaItem[]> = {
   Sunny: [{ title: "Sunny", type: "image", src: "/projects/sunny.png" }],
 };
 
+// Loads and plays only while on screen; the file is not requested until first view.
+function LazyVideo({
+  src,
+  label,
+  className,
+}: {
+  src: string;
+  label: string;
+  className: string;
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setLoaded(true);
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [loaded]);
+
+  return (
+    <video
+      ref={ref}
+      src={loaded ? src : undefined}
+      autoPlay={loaded}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-label={label}
+      className={className}
+    />
+  );
+}
+
 type ProjectMediaProps = {
   projectTitle: string;
 };
@@ -111,14 +158,9 @@ export function ProjectMedia({ projectTitle }: ProjectMediaProps) {
             >
               <div className="aspect-video w-full overflow-hidden">
                 {item.type === "video" ? (
-                  <video
+                  <LazyVideo
                     src={item.src}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    aria-label={item.title}
+                    label={item.title}
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 ) : (
@@ -155,7 +197,7 @@ export function ProjectMedia({ projectTitle }: ProjectMediaProps) {
                 aria-label="Close preview"
                 autoFocus
                 onClick={closeMedia}
-                className="absolute right-2 top-2 z-10 border border-white bg-black/80 px-3 py-1 text-sm text-white hover:bg-white hover:text-black"
+                className="button absolute right-2 top-2 z-10 bg-black/60 !border-white !px-3 !py-1 !text-sm !text-white backdrop-blur-sm"
               >
                 close
               </button>

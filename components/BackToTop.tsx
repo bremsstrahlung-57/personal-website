@@ -19,7 +19,7 @@ export function BackToTop() {
       aria-label="back to top"
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
-      className={`button fixed bottom-[67px] left-5 z-40 bg-surface/80 px-3 py-2 text-xs text-ink transition-opacity duration-200 sm:left-8 ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      className={`button button-float fixed bottom-[67px] left-5 z-40 transition-opacity duration-200 sm:left-8 ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
     >
       ↑ top
     </button>

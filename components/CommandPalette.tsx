@@ -7,6 +7,8 @@ import {
   setGameOfLifePaused,
 } from "@/lib/gameOfLife";
 
+import { isCrtOn, setCrt } from "@/lib/crt";
+
 const OPEN_EVENT = "command-palette:open";
 
 type Command = { id: string; label: string; hint: string; run: () => void };
@@ -18,7 +20,7 @@ export function CommandPaletteTrigger() {
       aria-label="open command palette"
       onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
       title="Ctrl K, or press /"
-      className="hidden rounded border border-line px-2 py-1 sm:inline-block text-[10px] text-muted transition-colors hover:border-muted hover:text-ink"
+      className="button button-float hidden !px-2 !py-1 !text-[10px] sm:inline-block"
     >
       Ctrl K
     </button>
@@ -64,10 +66,7 @@ export function CommandPalette() {
         id: "crt",
         label: "toggle crt scanlines",
         hint: "display",
-        run: () => {
-          const on = document.documentElement.classList.toggle("crt");
-          localStorage.setItem("crt", on ? "1" : "0");
-        },
+        run: () => setCrt(!isCrtOn()),
       },
       { id: "github", label: "open github", hint: "external", run: external("https://github.com/bremsstrahlung-57") },
       { id: "twitter", label: "open twitter/x", hint: "external", run: external("https://x.com/sagar0x5") },

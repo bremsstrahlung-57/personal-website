@@ -96,6 +96,11 @@ body {
     transition: all 0.2s ease-in-out;
 }
 
+.button-float {
+    @apply px-3 py-2 text-xs text-ink shadow-md backdrop-blur-sm;
+    background-color: color-mix(in srgb, var(--gb-surface) 80%, transparent);
+}
+
 .dark .button {
     color: var(--gb-ink);
     border-color: var(--gb-ink);

@@ -35,7 +35,7 @@ export function GameOfLifeToggle() {
       type="button"
       aria-pressed={isPaused}
       onClick={toggle}
-      className="button fixed bottom-[67px] right-5 z-40 bg-surface/80 px-3 py-2 text-xs shadow-md backdrop-blur-sm text-ink sm:right-8"
+      className="button button-float fixed bottom-[67px] right-5 z-40 sm:right-8"
     >
       {isPaused ? "play life" : "pause life"}
     </button>
