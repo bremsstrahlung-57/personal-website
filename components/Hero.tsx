@@ -5,13 +5,23 @@ import CurrentDateTime from "./CurrentDateTime";
 import CommitGraph from "./CommitGraph";
 import { projects, writings } from "@/data/portfolio";
 
+const books = [
+  { title: "Grokking Algorithms", href: "https://www.google.com/search?q=grokking+algorithms&ie=UTF-8" },
+  { title: "Metamorphosis", href: "https://www.google.com/search?q=metamorphosis&ie=UTF-8" },
+  { title: "The Invisible Man", href: "https://www.google.com/search?q=the+invisible+man+hg+wells" },
+  { title: "Vetala Panchavimshati", href: "https://www.google.com/search?q=Vetala+Panchavimshati" },
+  { title: "The Stranger", href: "https://www.google.com/search?q=the+stranger+camus" },
+  { title: "Notes from Underground", href: "https://www.google.com/search?q=notes+from+underground" },
+  { title: "White Nights", href: "https://www.google.com/search?q=white+nights" },
+];
+
 export default function Hero() {
   return (
     <div
       id="out"
       className="m-0 border-0 p-0 backdrop-blur-[2px] md:border-4 md:border-dashed md:border-ink md:p-16"
     >
-      <section id="hero" className="text-ink">
+      <section id="hero" className="rise text-ink">
         <p className="pb-5 text-xs text-muted">
           <CurrentDateTime />
         </p>
@@ -39,73 +49,39 @@ export default function Hero() {
         href="/projects"
         linkLabel="all projects"
         showRepoStats
+        pageBase="/projects"
       />
 
       <ContentSection
         eyebrow=""
         title="Research & Writing"
         description=""
-        items={writings.slice(0, 3)}
+        items={writings}
+        limit={3}
+        showDates
         href="/writing"
         linkLabel="all writing"
       />
 
-      <div className="flex flex-col pt-6">
-        <a className="mb-2 text-lg border-b-2 border-dashed border-ink w-fit">
+      <section className="rise pt-8">
+        <h2 className="w-fit border-b-2 border-dashed border-accent text-2xl font-bold">
           books i have read
-        </a>
-        <p className="pt-1 text-base text-muted">
-          <a
-            className="inline-block min-h-6 hover:bg-accent-soft"
-            href="https://www.google.com/search?q=grokking+algorithms&ie=UTF-8"
-          >
-            Grokking Algorithms
-          </a>
-        </p>
-        <p className="pt-1 text-base text-muted">
-          <a
-            className="inline-block min-h-6 hover:bg-accent-soft"
-            href="https://www.google.com/search?q=metamorphosis&ie=UTF-8"
-          >
-            Metamorphosis
-          </a>
-          ,{" "}
-          <a
-            className="inline-block min-h-6 hover:bg-accent-soft"
-            href="https://www.google.com/search?q=the+invisible+man+hg+wells"
-          >
-            The Invisible Man
-          </a>
-          ,{" "}
-          <a
-            className="inline-block min-h-6 hover:bg-accent-soft"
-            href="https://www.google.com/search?q=Vetala+Panchavimshati"
-          >
-            Vetala Panchavimshati
-          </a>
-          ,{" "}
-          <a
-            className="inline-block min-h-6 hover:bg-accent-soft"
-            href="https://www.google.com/search?q=the+stranger+camus"
-          >
-            The Stranger
-          </a>
-          ,{" "}
-          <a
-            className="inline-block min-h-6 hover:bg-accent-soft"
-            href="https://www.google.com/search?q=notes+from+underground"
-          >
-            Notes from Underground
-          </a>
-          ,{" "}
-          <a
-            className="inline-block min-h-6 hover:bg-accent-soft"
-            href="https://www.google.com/search?q=white+nights"
-          >
-            White Nights
-          </a>
-        </p>
-      </div>
+        </h2>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 pt-2 text-base text-muted">
+          {books.map((book) => (
+            <li key={book.title}>
+              <a
+                className="link-dashed inline-block min-h-6"
+                href={book.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {book.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <div className="flex w-full justify-center pt-16 pb-4">
         <div className="w-72 border-t border-solid border-line" />

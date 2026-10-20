@@ -1,3 +1,7 @@
+import { getLastPush } from "@/lib/github";
+import { GraphTooltip } from "./GraphTooltip";
+import { TimeAgo } from "./TimeAgo";
+
 const USERNAME = "bremsstrahlung-57";
 const API = `https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`;
 
@@ -10,6 +14,14 @@ const LEVEL_BG: Record<Day["level"], string> = {
   3: "color-mix(in srgb, var(--gb-accent) 80%, transparent)",
   4: "var(--gb-accent)",
 };
+
+const dayFormatter = new Intl.DateTimeFormat("en-US", {
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 const MONTHS = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -31,7 +43,7 @@ async function getContributions(): Promise<{ days: Day[]; total: number } | null
 }
 
 export default async function CommitGraph() {
-  const data = await getContributions();
+  const [data, lastPush] = await Promise.all([getContributions(), getLastPush()]);
   if (!data) return null;
 
   // Pad the front so the first column starts on Sunday.
@@ -64,12 +76,18 @@ export default async function CommitGraph() {
         </h2>
         <a
           href={`https://github.com/${USERNAME}`}
-          className="w-fit text-sm text-muted transition-colors hover:text-ink"
+          className="link-dashed w-fit text-sm text-muted"
         >
           {data.total} contributions in the last year →
         </a>
       </div>
+      {lastPush ? (
+        <p className="pt-2 text-xs text-muted">
+          last push: <TimeAgo iso={lastPush} />
+        </p>
+      ) : null}
 
+      <GraphTooltip>
       <div className="flex flex-row-reverse overflow-x-auto pb-1 pt-4">
         <div className="flex w-full min-w-[640px] flex-col gap-1">
           <div
@@ -92,7 +110,7 @@ export default async function CommitGraph() {
                   day ? (
                     <div
                       key={d}
-                      title={`${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`}
+                      data-tip={`${day.count} contribution${day.count === 1 ? "" : "s"} · ${dayFormatter.format(new Date(`${day.date}T00:00:00Z`))}`}
                       className="aspect-square w-full rounded-[2px]"
                       style={{ backgroundColor: LEVEL_BG[day.level] }}
                     />
@@ -105,6 +123,8 @@ export default async function CommitGraph() {
           </div>
         </div>
       </div>
+
+      </GraphTooltip>
 
       <div className="flex items-center gap-1 pt-3 text-[10px] text-faint">
         <span>less</span>

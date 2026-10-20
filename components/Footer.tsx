@@ -42,19 +42,19 @@ const Footer = () => {
       <div className="flex items-center justify-center gap-4 divide-x divide-line sm:gap-6">
         <a
           href="https://github.com/bremsstrahlung-57"
-          className="py-1 transition-colors hover:text-muted"
+          className="link-dashed py-1"
         >
           github
         </a>
         <a
           href="https://x.com/sagar0x5"
-          className="pl-4 py-1 transition-colors hover:text-muted sm:pl-6"
+          className="link-dashed pl-4 py-1 sm:pl-6"
         >
           twitter/x
         </a>
         <a
           href="https://www.linkedin.com/in/sagar-sharma-20a467262/"
-          className="pl-4 py-1 transition-colors hover:text-muted sm:pl-6"
+          className="link-dashed pl-4 py-1 sm:pl-6"
         >
           linkedin
         </a>

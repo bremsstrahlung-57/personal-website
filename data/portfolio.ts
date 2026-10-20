@@ -3,7 +3,16 @@ export type PortfolioItem = {
   href: string;
   description: string;
   meta: string;
+  /** ISO date (YYYY-MM-DD). Overrides the GitHub creation date on the writing list. */
+  date?: string;
+  /** Optional write-up shown on the project page; each renders only when set. */
+  why?: string;
+  broke?: string;
+  live?: string;
 };
+
+export const slugify = (title: string) =>
+  title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export const projects: PortfolioItem[] = [
   {
