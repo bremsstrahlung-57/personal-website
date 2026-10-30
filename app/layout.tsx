@@ -38,7 +38,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark");if(localStorage.getItem("crt")==="1")document.documentElement.classList.add("crt")}catch(e){}',
+              'try{if(localStorage.getItem("theme")!=="light")document.documentElement.classList.add("dark");if(localStorage.getItem("crt")==="1")document.documentElement.classList.add("crt");if(localStorage.getItem("paper") === "0")document.documentElement.classList.add("paper-off")}catch(e){}',
           }}
         />
       </head>

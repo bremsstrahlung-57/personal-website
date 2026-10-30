@@ -33,11 +33,12 @@ export function GameOfLifeToggle() {
   const button = (
     <button
       type="button"
+      aria-label={`${isPaused ? "play" : "pause"} background animation`}
       aria-pressed={isPaused}
       onClick={toggle}
       className="button button-float fixed bottom-[67px] right-5 z-40 sm:right-8"
     >
-      {isPaused ? "play life" : "pause life"}
+      {isPaused ? "play" : "pause"}
     </button>
   );
 
