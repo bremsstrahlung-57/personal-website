@@ -19,7 +19,7 @@ export default function Hero() {
   return (
     <div
       id="out"
-      className="m-0 border-0 p-0 backdrop-blur-[2px] md:border-4 md:border-dashed md:border-ink md:p-16"
+      className="content-ground m-0 border-0 p-0 md:border-4 md:border-dashed md:border-ink md:p-16"
     >
       <section id="hero" className="rise text-ink">
         <p className="pb-5 text-xs text-muted">

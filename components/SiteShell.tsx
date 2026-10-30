@@ -32,20 +32,20 @@ export function SiteShell({ children }: SiteShellProps) {
             href="/"
             className="transition-colors hover:text-ink"
           >
-            bremsstrahlung
+            [ bremsstrahlung ]
           </Link>
           <div className="flex items-center gap-4 sm:gap-6">
             <Link
               href="/projects"
               className="transition-colors hover:text-ink"
             >
-              projects
+              [ projects ]
             </Link>
             <Link
               href="/writing"
               className="transition-colors hover:text-ink"
             >
-              writing
+              [ writing ]
             </Link>
             <CommandPaletteTrigger />
           </div>

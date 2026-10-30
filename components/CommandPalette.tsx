@@ -8,6 +8,8 @@ import {
 } from "@/lib/gameOfLife";
 
 import { isCrtOn, setCrt } from "@/lib/crt";
+import { isPaperOn, setPaper } from "@/lib/paper";
+import { setBackgroundMode } from "@/lib/background";
 
 const OPEN_EVENT = "command-palette:open";
 
@@ -57,16 +59,46 @@ export function CommandPalette() {
             ?.click(),
       },
       {
-        id: "life",
-        label: "toggle game of life",
-        hint: "background",
+        id: "animation",
+        label: "toggle background animation",
+        hint: "pause resume background",
         run: () => setGameOfLifePaused(!isGameOfLifePaused()),
+      },
+      {
+        id: "background-life",
+        label: "use game of life background",
+        hint: "background animated",
+        run: () => setBackgroundMode("life"),
+      },
+      {
+        id: "background-drift",
+        label: "use drifting particles background",
+        hint: "background animated",
+        run: () => setBackgroundMode("drift"),
+      },
+      {
+        id: "background-flow",
+        label: "use flowfield background",
+        hint: "background animated",
+        run: () => setBackgroundMode("flow"),
+      },
+      {
+        id: "background-off",
+        label: "turn off animated background",
+        hint: "background",
+        run: () => setBackgroundMode("off"),
       },
       {
         id: "crt",
         label: "toggle crt scanlines",
         hint: "display",
         run: () => setCrt(!isCrtOn()),
+      },
+      {
+        id: "paper",
+        label: "toggle paper grain",
+        hint: "texture",
+        run: () => setPaper(!isPaperOn()),
       },
       { id: "github", label: "open github", hint: "external", run: external("https://github.com/bremsstrahlung-57") },
       { id: "twitter", label: "open twitter/x", hint: "external", run: external("https://x.com/sagar0x5") },

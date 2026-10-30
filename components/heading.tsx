@@ -472,7 +472,7 @@ const Heading = () => {
 
   return (
     <div className="flex w-full justify-center text-center">
-      <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight">
+      <h1 className="translate-x-1 text-5xl font-extrabold tracking-tight md:text-6xl">
         <button
           onClick={openDialog}
           className="button cornFlowerBlueBorder font-extrabold inline-block px-6 py-3"
