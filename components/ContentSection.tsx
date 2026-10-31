@@ -17,6 +17,7 @@ type ContentSectionProps = {
   /** Show a date per item and sort newest first (undated items last). */
   showDates?: boolean;
   limit?: number;
+  compact?: boolean;
 };
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
@@ -45,6 +46,7 @@ export async function ContentSection({
   pageBase,
   showDates = false,
   limit,
+  compact = false,
 }: ContentSectionProps) {
   let entries: { item: PortfolioItem; time: number | null }[];
   if (showDates) {
@@ -84,13 +86,13 @@ export async function ContentSection({
         {entries.map(({ item, time }, index) => (
           <li
             key={item.href}
-            className="rise pt-2 text-accent"
+            className={`rise ${compact ? "pt-4 text-ink first:pt-2" : "pt-2 text-accent"}`}
             style={{ "--i": index + 1 } as CSSProperties}
           >
-            <span aria-hidden="true">* </span>
+            {!compact ? <span aria-hidden="true">* </span> : null}
             {pageBase ? (
               <Link
-                className="link-dashed"
+                className={`link-dashed ${compact ? "font-medium" : ""}`}
                 href={`${pageBase}/${slugify(item.title)}`}
               >
                 {item.title}
@@ -105,24 +107,36 @@ export async function ContentSection({
                 {item.title}
               </a>
             )}
-            <span className="text-xs text-muted">
-              {" "}
-              — {item.meta}
-              {time !== null ? ` · ${dateFormatter.format(time)}` : ""}
-            </span>
-            {pageBase ? (
-              <a
-                className="link-dashed ml-2 text-xs text-muted"
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${item.title} repository`}
-              >
-                repo ↗
-              </a>
+            {!compact ? (
+              <>
+                <span className="text-xs text-muted">
+                  {" "}
+                  — {item.meta}
+                  {time !== null ? ` · ${dateFormatter.format(time)}` : ""}
+                </span>
+                {pageBase ? (
+                  <a
+                    className="link-dashed ml-2 text-xs text-muted"
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${item.title} repository`}
+                  >
+                    repo ↗
+                  </a>
+                ) : null}
+              </>
             ) : null}
-            <p className="mb-2 text-[14px] text-faint">{item.description}</p>
-            {showRepoStats ? <RepoStats href={item.href} /> : null}
+            <p
+              className={
+                compact
+                  ? "mb-0 pt-1 text-sm leading-6 text-muted"
+                  : "mb-2 text-[14px] text-faint"
+              }
+            >
+              {item.description}
+            </p>
+            {showRepoStats && !compact ? <RepoStats href={item.href} /> : null}
           </li>
         ))}
       </ol>

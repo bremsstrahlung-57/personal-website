@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArchiveHeader } from "@/components/ArchiveHeader";
 import { ContentFrame } from "@/components/ContentFrame";
+import { CopyInstallCommand } from "@/components/CopyInstallCommand";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { RepoStats } from "@/components/RepoStats";
 import { SiteShell } from "@/components/SiteShell";
@@ -40,7 +41,9 @@ export default async function ProjectPage({
   const project = findProject((await params).slug);
   if (!project) notFound();
 
-  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const projectIndex = projects.indexOf(project);
+  const previous = projects[(projectIndex - 1 + projects.length) % projects.length];
+  const next = projects[(projectIndex + 1) % projects.length];
   const isRepo = project.href.includes("github.com");
 
   const sections = [
@@ -85,6 +88,20 @@ export default async function ProjectPage({
           ) : null}
         </div>
 
+        {project.install ? (
+          <section className="pt-6">
+            <h2 className="w-fit border-b-2 border-dashed border-accent text-2xl font-bold">
+              install
+            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-3">
+              <pre className="project-install-command min-w-0 flex-1 text-sm">
+                <code>{project.install}</code>
+              </pre>
+              <CopyInstallCommand command={project.install} />
+            </div>
+          </section>
+        ) : null}
+
         {sections.map((section) => (
           <section key={section.heading} className="pt-8">
             <h2 className="w-fit border-b-2 border-dashed border-accent text-2xl font-bold">
@@ -96,17 +113,41 @@ export default async function ProjectPage({
           </section>
         ))}
 
+        {project.benchmarks ? (
+          <section className="pt-8">
+            <h2 className="w-fit border-b-2 border-dashed border-accent text-2xl font-bold">
+              benchmarks
+            </h2>
+            <ul className="space-y-4 pt-3 text-base leading-7 text-muted">
+              {project.benchmarks.map((benchmark) => (
+                <li key={benchmark.label}>
+                  <strong className="font-semibold text-ink">{benchmark.label}</strong>
+                  <p>{benchmark.result}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
         <div className="pt-6">
           <ProjectMedia projectTitle={project.title} />
         </div>
 
-        <nav aria-label="more projects" className="pt-12 text-sm text-muted">
-          next:{" "}
+        <nav
+          aria-label="more projects"
+          className="flex flex-wrap justify-between gap-4 pt-12 text-sm text-muted"
+        >
+          <Link
+            className="link-dashed text-accent"
+            href={`/projects/${slugify(previous.title)}`}
+          >
+            ← previous: {previous.title}
+          </Link>
           <Link
             className="link-dashed text-accent"
             href={`/projects/${slugify(next.title)}`}
           >
-            {next.title} →
+            next: {next.title} →
           </Link>
         </nav>
       </ContentFrame>

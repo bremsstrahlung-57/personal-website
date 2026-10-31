@@ -19,7 +19,7 @@ export default function Hero() {
   return (
     <div
       id="out"
-      className="content-ground m-0 border-0 p-0 md:border-4 md:border-dashed md:border-ink md:p-16"
+      className="content-ground content-frame-outline m-0 border-0 p-0 md:border-4 md:border-dashed md:p-16"
     >
       <section id="hero" className="rise text-ink">
         <p className="pb-5 text-xs text-muted">
@@ -48,7 +48,7 @@ export default function Hero() {
         items={projects.slice(0, 3)}
         href="/projects"
         linkLabel="all projects"
-        showRepoStats
+        compact
         pageBase="/projects"
       />
 
@@ -59,6 +59,7 @@ export default function Hero() {
         items={writings}
         limit={3}
         showDates
+        compact
         href="/writing"
         linkLabel="all writing"
       />
