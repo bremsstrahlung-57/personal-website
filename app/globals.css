@@ -1,427 +1,443 @@
-
 @import url("https://unpkg.com/98.css");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 html {
-    min-height: 100%;
-    scroll-behavior: smooth;
+  min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 ::selection {
-    background: var(--gb-accent-soft);
-    color: var(--gb-ink);
+  background: var(--gb-accent-soft);
+  color: var(--gb-ink);
 }
 
 p {
-    text-wrap: pretty;
+  text-wrap: pretty;
 }
 
 /* Staggered entrance; opacity/transform only. */
 @keyframes rise-in {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: none;
-    }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .rise {
-    animation: rise-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(var(--i, 0) * 80ms);
+  animation: rise-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
 }
 
 .link-dashed {
-    text-decoration: underline dashed transparent;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-    transition:
-        color 0.2s,
-        text-decoration-color 0.2s;
+  text-decoration: underline dashed transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
 }
 
 .link-dashed:hover,
 .link-dashed:focus-visible {
-    color: var(--gb-ink);
-    text-decoration-color: var(--gb-accent);
+  color: var(--gb-ink);
+  text-decoration-color: var(--gb-accent);
 }
 
 :root {
-    --gb-page: #f9f5d7;
-    --gb-surface: #fbf1c7;
-    --gb-ink: #282828;
-    --gb-muted: #665c54;
-    --gb-faint: #75695b;
-    --gb-line: #d9d0b3;
-    --gb-accent: #3a7280;
-    --gb-accent-soft: #f3d6a3;
-    color-scheme: light;
+  --gb-page: #f9f5d7;
+  --gb-surface: #fbf1c7;
+  --gb-ink: #282828;
+  --gb-muted: #665c54;
+  --gb-faint: #75695b;
+  --gb-line: #d9d0b3;
+  --gb-accent: #3a7280;
+  --gb-accent-soft: #f3d6a3;
+  color-scheme: light;
 }
 
 .dark {
-    --gb-page: #1d2021;
-    --gb-surface: #282828;
-    --gb-ink: #ebdbb2;
-    --gb-muted: #948577;
-    --gb-faint: #a89984;
-    --gb-line: #504945;
-    --gb-accent: #83a598;
-    --gb-accent-soft: #4f3a4d;
-    color-scheme: dark;
+  --gb-page: #1d2021;
+  --gb-surface: #282828;
+  --gb-ink: #ebdbb2;
+  --gb-muted: #948577;
+  --gb-faint: #a89984;
+  --gb-line: #504945;
+  --gb-accent: #83a598;
+  --gb-accent-soft: #4f3a4d;
+  color-scheme: dark;
 }
 
 body {
-    min-height: 100vh;
-    margin: 0;
-    overflow-x: hidden;
-    font-family: var(--font-ibm-plex-mono), "IBM Plex Mono", monospace;
-    font-weight: 400;
-    background-color: var(--gb-page);
-    transition:
-        background-color 0.3s,
-        color 0.3s;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-weight: 400;
+  background-color: var(--gb-page);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
 }
 
 .content-ground {
-    background-color: color-mix(in srgb, var(--gb-page) 82%, transparent);
+  background-color: color-mix(in srgb, var(--gb-page) 82%, transparent);
+  backdrop-filter: blur(2px);
+  transition:
+    background-color 0.3s,
+    backdrop-filter 0.3s;
 }
 
 .content-frame-outline {
-    border-color: color-mix(in srgb, var(--gb-ink) 0%, transparent);
+  border-color: color-mix(in srgb, var(--gb-ink) 0%, transparent);
 }
 
 .project-install-command {
-    margin: 0;
-    overflow-x: auto;
-    padding: 0.75rem 0 0.75rem 0.75rem;
-    border: 0;
-    border-left: 2px dashed var(--gb-accent);
-    box-shadow: none;
-    background: transparent;
-    color: var(--gb-ink);
-    font-family: inherit;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+  margin: 0;
+  overflow-x: auto;
+  padding: 0.75rem 0 0.75rem 0.75rem;
+  border: 0;
+  border-left: 2px dashed var(--gb-accent);
+  box-shadow: none;
+  background: transparent;
+  color: var(--gb-ink);
+  font-family: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .project-install-command code {
-    background: transparent;
-    color: inherit;
-    font: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
 }
 
 /* Paper grain stays off in CRT mode, which has its own screen texture. */
 html:not(.crt):not(.paper-off)::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 9998;
-    pointer-events: none;
-    opacity: 0.6;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
-    background-size: 180px 180px;
-    mix-blend-mode: multiply;
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.6;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: multiply;
 }
 
 .dark:not(.crt):not(.paper-off)::before {
-    opacity: 0.8;
-    mix-blend-mode: soft-light;
+  opacity: 0.8;
+  mix-blend-mode: soft-light;
 }
 
 .button {
-    color: var(--gb-ink);
-    padding: 0.7em 1.5em;
-    border-radius: 1px;
-    background: transparent;
-    cursor: pointer;
-    border: 3px dashed var(--gb-ink);
-    transition: all 0.2s ease-in-out;
+  color: var(--gb-ink);
+  padding: 0.7em 1.5em;
+  border-radius: 1px;
+  background: transparent;
+  cursor: pointer;
+  border: 3px dashed var(--gb-ink);
+  transition: all 0.2s ease-in-out;
 }
 
 .button-float {
-    @apply px-3 py-2 text-xs text-ink shadow-md backdrop-blur-sm;
-    background-color: color-mix(in srgb, var(--gb-surface) 80%, transparent);
+  @apply px-3 py-2 text-xs text-ink shadow-md backdrop-blur-sm;
+  background-color: color-mix(in srgb, var(--gb-surface) 80%, transparent);
 }
 
 .dark .button {
-    color: var(--gb-ink);
-    border-color: var(--gb-ink);
+  color: var(--gb-ink);
+  border-color: var(--gb-ink);
 }
 
 .button:hover {
-    border-style: solid !important;
-    border-width: 3px !important;
-    border-color: #ffffff #000000 #000000 #ffffff !important;
-    box-shadow:
-        inset 3px 3px 0px #dfdfdf,
-        inset -3px -3px 0px #808080 !important;
-    background-color: #c0c0c0 !important;
-    color: #000000 !important;
+  border-style: solid !important;
+  border-width: 3px !important;
+  border-color: #ffffff #000000 #000000 #ffffff !important;
+  box-shadow:
+    inset 3px 3px 0px #dfdfdf,
+    inset -3px -3px 0px #808080 !important;
+  background-color: #c0c0c0 !important;
+  color: #000000 !important;
 }
 
 .button:active {
-    border-style: solid !important;
-    border-width: 3px !important;
-    border-color: #000000 #ffffff #ffffff #000000 !important;
-    box-shadow:
-        inset 3px 3px 0px #808080,
-        inset -3px -3px 0px #dfdfdf !important;
-    background-color: #c0c0c0 !important;
-    color: #000000 !important;
+  border-style: solid !important;
+  border-width: 3px !important;
+  border-color: #000000 #ffffff #ffffff #000000 !important;
+  box-shadow:
+    inset 3px 3px 0px #808080,
+    inset -3px -3px 0px #dfdfdf !important;
+  background-color: #c0c0c0 !important;
+  color: #000000 !important;
 }
 
 /* fixed: 98.css windows have a fixed grey face, so text must not follow the theme ink */
 .window,
 .window-body {
-    color: #000000;
+  color: #000000;
 }
 
 .cornFlowerBlue {
-    color: var(--gb-accent);
+  color: var(--gb-accent);
 }
 
 .cornFlowerBlue:hover {
-    color: var(--gb-accent);
+  color: var(--gb-accent);
 }
 
 .cornFlowerBlueBorder {
-    border-color: var(--gb-accent);
+  border-color: var(--gb-accent);
 }
 
 body {
-    --sb-track-color: var(--gb-surface);
-    --sb-thumb-color: var(--gb-line);
-    --sb-size: 10px;
+  --sb-track-color: var(--gb-surface);
+  --sb-thumb-color: var(--gb-line);
+  --sb-size: 10px;
 }
 
 .dark body {
-    --sb-track-color: var(--gb-surface);
-    --sb-thumb-color: var(--gb-faint);
+  --sb-track-color: var(--gb-surface);
+  --sb-thumb-color: var(--gb-faint);
 }
 
 body::-webkit-scrollbar {
-    width: var(--sb-size);
+  width: var(--sb-size);
 }
 
 body::-webkit-scrollbar-track {
-    background: var(--sb-track-color);
-    border-radius: 1px;
+  background: var(--sb-track-color);
+  border-radius: 1px;
 }
 
 body::-webkit-scrollbar-thumb {
-    background: var(--sb-thumb-color);
-    border-radius: 1px;
+  background: var(--sb-thumb-color);
+  border-radius: 1px;
 }
 
 @supports not selector(::-webkit-scrollbar) {
-    body {
-        scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
-    }
+  body {
+    scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+  }
 }
 
 .switch {
-    --switch_width: 2em;
-    --switch_height: 1em;
-    --thumb_color: var(--gb-surface);
-    --track_color: var(--gb-line);
-    --track_active_color: var(--gb-accent);
-    --outline_color: var(--gb-ink);
-    font-size: 17px;
-    position: relative;
-    display: inline-block;
-    width: var(--switch_width);
-    height: var(--switch_height);
+  --switch_width: 2em;
+  --switch_height: 1em;
+  --thumb_color: var(--gb-surface);
+  --track_color: var(--gb-line);
+  --track_active_color: var(--gb-accent);
+  --outline_color: var(--gb-ink);
+  font-size: 17px;
+  position: relative;
+  display: inline-block;
+  width: var(--switch_width);
+  height: var(--switch_height);
 }
 
 .dark .switch {
-    --thumb_color: var(--gb-surface);
-    --track_color: var(--gb-line);
-    --track_active_color: var(--gb-accent);
-    --outline_color: var(--gb-ink);
+  --thumb_color: var(--gb-surface);
+  --track_color: var(--gb-line);
+  --track_active_color: var(--gb-accent);
+  --outline_color: var(--gb-ink);
 }
 
 .switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
+  opacity: 0;
+  width: 0;
+  height: 0;
 }
 
 .slider {
-    box-sizing: border-box;
-    border: 2px solid var(--outline_color);
-    position: absolute;
-    cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: var(--track_color);
-    transition: 0.15s;
-    border-radius: var(--switch_height);
+  box-sizing: border-box;
+  border: 2px solid var(--outline_color);
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--track_color);
+  transition: 0.15s;
+  border-radius: var(--switch_height);
 }
 
 .slider:before {
-    box-sizing: border-box;
-    position: absolute;
-    content: "";
-    height: var(--switch_height);
-    width: var(--switch_height);
-    border: 2px solid var(--outline_color);
-    border-radius: 100%;
-    left: -2px;
-    bottom: -2px;
-    background-color: var(--thumb_color);
-    transform: translateY(-0.2em);
-    box-shadow: 0 0.2em 0 var(--outline_color);
-    transition: 0.15s;
+  box-sizing: border-box;
+  position: absolute;
+  content: "";
+  height: var(--switch_height);
+  width: var(--switch_height);
+  border: 2px solid var(--outline_color);
+  border-radius: 100%;
+  left: -2px;
+  bottom: -2px;
+  background-color: var(--thumb_color);
+  transform: translateY(-0.2em);
+  box-shadow: 0 0.2em 0 var(--outline_color);
+  transition: 0.15s;
 }
 
 input:checked + .slider {
-    background-color: var(--track_active_color);
+  background-color: var(--track_active_color);
 }
 
 input:focus-visible + .slider {
-    box-shadow: 0 0 0 2px var(--track_active_color);
+  box-shadow: 0 0 0 2px var(--track_active_color);
 }
 
 input:hover + .slider:before {
-    transform: translateY(-0.3em);
-    box-shadow: 0 0.3em 0 var(--outline_color);
+  transform: translateY(-0.3em);
+  box-shadow: 0 0.3em 0 var(--outline_color);
 }
 
 input:checked + .slider:before {
-    transform: translateX(calc(var(--switch_width) - var(--switch_height)))
-        translateY(-0.2em);
+  transform: translateX(calc(var(--switch_width) - var(--switch_height)))
+    translateY(-0.2em);
 }
 
 input:hover:checked + .slider:before {
-    transform: translateX(calc(var(--switch_width) - var(--switch_height)))
-        translateY(-0.3em);
-    box-shadow: 0 0.3em 0 var(--outline_color);
+  transform: translateX(calc(var(--switch_width) - var(--switch_height)))
+    translateY(-0.3em);
+  box-shadow: 0 0.3em 0 var(--outline_color);
 }
 
 /* CRT mode: soft scanlines, a slow rolling band, phosphor glow, rounded tube corners. */
 .crt::before,
 .crt::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    pointer-events: none;
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
 }
 
 .crt::before {
-    background:
-        linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.07) 50%),
-        linear-gradient(
-            90deg,
-            rgba(255, 0, 0, 0.025),
-            rgba(0, 255, 0, 0.01),
-            rgba(0, 0, 255, 0.025)
-        );
-    background-size:
-        100% 3px,
-        6px 100%;
-    animation: crt-flicker 6s steps(1, end) infinite;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.07) 50%),
+    linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.025),
+      rgba(0, 255, 0, 0.01),
+      rgba(0, 0, 255, 0.025)
+    );
+  background-size:
+    100% 3px,
+    6px 100%;
+  animation: crt-flicker 6s steps(1, end) infinite;
 }
 
 /* Rounded screen: the ring outside the rounded box paints the bezel in the corners. */
 .crt::after {
-    border-radius: clamp(20px, 3.5vmin, 44px);
-    box-shadow:
-        inset 0 0 90px rgba(0, 0, 0, 0.28),
-        inset 0 0 8px rgba(0, 0, 0, 0.35),
-        0 0 0 60px #0b0b0b;
+  border-radius: clamp(20px, 3.5vmin, 44px);
+  box-shadow:
+    inset 0 0 90px rgba(0, 0, 0, 0.28),
+    inset 0 0 8px rgba(0, 0, 0, 0.35),
+    0 0 0 60px #0b0b0b;
 }
 
 .dark.crt::after {
-    box-shadow:
-        inset 0 0 110px rgba(0, 0, 0, 0.5),
-        inset 0 0 8px rgba(0, 0, 0, 0.5),
-        0 0 0 60px #000000;
+  box-shadow:
+    inset 0 0 110px rgba(0, 0, 0, 0.5),
+    inset 0 0 8px rgba(0, 0, 0, 0.5),
+    0 0 0 60px #000000;
 }
 
 .crt body::before {
-    content: "";
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 120px;
-    z-index: 9998;
-    pointer-events: none;
-    background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0),
-        rgba(255, 255, 255, 0.07) 60%,
-        rgba(0, 0, 0, 0.05)
-    );
-    transform: translateY(-130px);
-    animation: crt-roll 8s linear infinite;
+  content: "";
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 120px;
+  z-index: 9998;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.07) 60%,
+    rgba(0, 0, 0, 0.05)
+  );
+  transform: translateY(-130px);
+  animation: crt-roll 8s linear infinite;
 }
 
 .dark.crt body::before {
-    background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0),
-        rgba(255, 255, 255, 0.06) 60%,
-        rgba(0, 0, 0, 0.1)
-    );
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.06) 60%,
+    rgba(0, 0, 0, 0.1)
+  );
 }
 
 /* Inherited, so every text node glows; 98.css windows keep their own black text. */
 .crt body {
-    text-shadow:
-        0 0 4px color-mix(in srgb, currentColor 40%, transparent),
-        0 0 12px color-mix(in srgb, var(--gb-accent) 30%, transparent);
+  text-shadow:
+    0 0 4px color-mix(in srgb, currentColor 40%, transparent),
+    0 0 12px color-mix(in srgb, var(--gb-accent) 30%, transparent);
 }
 
 .dark.crt body {
-    text-shadow:
-        0 0 5px color-mix(in srgb, currentColor 55%, transparent),
-        0 0 16px color-mix(in srgb, var(--gb-accent) 55%, transparent);
+  text-shadow:
+    0 0 5px color-mix(in srgb, currentColor 55%, transparent),
+    0 0 16px color-mix(in srgb, var(--gb-accent) 55%, transparent);
 }
 
 @keyframes crt-roll {
-    0%,
-    70% {
-        transform: translateY(-130px);
-    }
-    100% {
-        transform: translateY(100vh);
-    }
+  0%,
+  70% {
+    transform: translateY(-130px);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
 }
 
 @keyframes crt-flicker {
-    0%,
-    100% {
-        opacity: 1;
-    }
-    93% {
-        opacity: 0.94;
-    }
-    94% {
-        opacity: 1;
-    }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 0.94;
+  }
+  94% {
+    opacity: 1;
+  }
 }
 
 a:focus-visible,
 button:focus-visible {
-    outline: 2px dashed var(--gb-accent);
-    outline-offset: 3px;
+  outline: 2px dashed var(--gb-accent);
+  outline-offset: 3px;
+}
+
+.name-trigger {
+  font: inherit;
+}
+
+.name-trigger:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.name-trigger:focus-visible {
+  outline: 2px dashed var(--gb-accent);
+  outline-offset: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-    }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }

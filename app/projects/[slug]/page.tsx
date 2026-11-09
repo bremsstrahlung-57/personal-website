@@ -42,7 +42,8 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   const projectIndex = projects.indexOf(project);
-  const previous = projects[(projectIndex - 1 + projects.length) % projects.length];
+  const previous =
+    projects[(projectIndex - 1 + projects.length) % projects.length];
   const next = projects[(projectIndex + 1) % projects.length];
   const isRepo = project.href.includes("github.com");
 
@@ -121,7 +122,9 @@ export default async function ProjectPage({
             <ul className="space-y-4 pt-3 text-base leading-7 text-muted">
               {project.benchmarks.map((benchmark) => (
                 <li key={benchmark.label}>
-                  <strong className="font-semibold text-ink">{benchmark.label}</strong>
+                  <strong className="font-semibold text-ink">
+                    {benchmark.label}
+                  </strong>
                   <p>{benchmark.result}</p>
                 </li>
               ))}

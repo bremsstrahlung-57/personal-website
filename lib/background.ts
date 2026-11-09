@@ -11,9 +11,9 @@ export function initBackgroundMode(): BackgroundMode {
     const stored = window.localStorage.getItem(BACKGROUND_KEY);
     mode =
       stored === "life" ||
-            stored === "drift" ||
-            stored === "flow" ||
-            stored === "off"
+      stored === "drift" ||
+      stored === "flow" ||
+      stored === "off"
         ? stored
         : "flow";
   } catch {

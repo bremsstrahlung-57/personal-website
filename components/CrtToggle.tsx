@@ -8,7 +8,8 @@ export function CrtToggle() {
 
   useEffect(() => {
     setOn(isCrtOn());
-    const sync = (event: Event) => setOn((event as CustomEvent<boolean>).detail);
+    const sync = (event: Event) =>
+      setOn((event as CustomEvent<boolean>).detail);
     window.addEventListener(CRT_EVENT, sync);
     return () => window.removeEventListener(CRT_EVENT, sync);
   }, []);

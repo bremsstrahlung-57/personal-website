@@ -8,11 +8,7 @@ export default function ProjectsPage() {
   return (
     <SiteShell>
       <ContentFrame>
-        <ArchiveHeader
-          eyebrow=""
-          title="Projects"
-          description=""
-        />
+        <ArchiveHeader eyebrow="" title="Projects" description="" />
         <ProjectList />
       </ContentFrame>
     </SiteShell>

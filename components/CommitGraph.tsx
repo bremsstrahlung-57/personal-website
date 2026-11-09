@@ -24,11 +24,24 @@ const dayFormatter = new Intl.DateTimeFormat("en-US", {
 });
 
 const MONTHS = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
 ];
 
-async function getContributions(): Promise<{ days: Day[]; total: number } | null> {
+async function getContributions(): Promise<{
+  days: Day[];
+  total: number;
+} | null> {
   try {
     const res = await fetch(API, { next: { revalidate: 3600 } });
     if (!res.ok) return null;
@@ -43,12 +56,18 @@ async function getContributions(): Promise<{ days: Day[]; total: number } | null
 }
 
 export default async function CommitGraph() {
-  const [data, lastPush] = await Promise.all([getContributions(), getLastPush()]);
+  const [data, lastPush] = await Promise.all([
+    getContributions(),
+    getLastPush(),
+  ]);
   if (!data) return null;
 
   // Pad the front so the first column starts on Sunday.
   const first = new Date(`${data.days[0].date}T00:00:00Z`).getUTCDay();
-  const cells: (Day | null)[] = [...Array<null>(first).fill(null), ...data.days];
+  const cells: (Day | null)[] = [
+    ...Array<null>(first).fill(null),
+    ...data.days,
+  ];
   const weeks: (Day | null)[][] = [];
   for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
 
@@ -88,42 +107,41 @@ export default async function CommitGraph() {
       ) : null}
 
       <GraphTooltip>
-      <div className="flex flex-row-reverse overflow-x-auto pb-1 pt-4">
-        <div className="flex w-full min-w-[640px] flex-col gap-1">
-          <div
-            className="grid gap-[3px] text-[10px] leading-3 text-faint"
-            style={{ gridTemplateColumns: columns }}
-          >
-            {labels.map((label, i) => (
-              <span key={i} className="whitespace-nowrap">
-                {label}
-              </span>
-            ))}
-          </div>
-          <div
-            className="grid gap-[3px]"
-            style={{ gridTemplateColumns: columns }}
-          >
-            {weeks.map((week, w) => (
-              <div key={w} className="flex flex-col gap-[3px]">
-                {week.map((day, d) =>
-                  day ? (
-                    <div
-                      key={d}
-                      data-tip={`${day.count} contribution${day.count === 1 ? "" : "s"} · ${dayFormatter.format(new Date(`${day.date}T00:00:00Z`))}`}
-                      className="aspect-square w-full rounded-[2px]"
-                      style={{ backgroundColor: LEVEL_BG[day.level] }}
-                    />
-                  ) : (
-                    <div key={d} className="aspect-square w-full" />
-                  ),
-                )}
-              </div>
-            ))}
+        <div className="flex flex-row-reverse overflow-x-auto pb-1 pt-4">
+          <div className="flex w-full min-w-[640px] flex-col gap-1">
+            <div
+              className="grid gap-[3px] text-[10px] leading-3 text-faint"
+              style={{ gridTemplateColumns: columns }}
+            >
+              {labels.map((label, i) => (
+                <span key={i} className="whitespace-nowrap">
+                  {label}
+                </span>
+              ))}
+            </div>
+            <div
+              className="grid gap-[3px]"
+              style={{ gridTemplateColumns: columns }}
+            >
+              {weeks.map((week, w) => (
+                <div key={w} className="flex flex-col gap-[3px]">
+                  {week.map((day, d) =>
+                    day ? (
+                      <div
+                        key={d}
+                        data-tip={`${day.count} contribution${day.count === 1 ? "" : "s"} · ${dayFormatter.format(new Date(`${day.date}T00:00:00Z`))}`}
+                        className="aspect-square w-full rounded-[2px]"
+                        style={{ backgroundColor: LEVEL_BG[day.level] }}
+                      />
+                    ) : (
+                      <div key={d} className="aspect-square w-full" />
+                    ),
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-
       </GraphTooltip>
 
       <div className="flex items-center gap-1 pt-3 text-[10px] text-faint">

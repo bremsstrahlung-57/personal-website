@@ -8,11 +8,7 @@ export default function WritingPage() {
   return (
     <SiteShell>
       <ContentFrame>
-        <ArchiveHeader
-          eyebrow=""
-          title="Research & writing"
-          description=""
-        />
+        <ArchiveHeader eyebrow="" title="Research & writing" description="" />
         <ContentSection
           eyebrow=""
           title=""

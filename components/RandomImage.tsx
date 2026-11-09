@@ -106,7 +106,6 @@ const RandomImage = () => {
             className={`col-start-1 row-start-1 max-w-full object-contain transition-opacity duration-700 ease-in-out ${previousImageSrc && !isTransitioning ? "opacity-0" : "opacity-100"}`}
           />
         </div>
-
       </button>
     </div>
   );

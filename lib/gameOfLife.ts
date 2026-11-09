@@ -21,8 +21,6 @@ export function setGameOfLifePaused(next: boolean) {
   paused = next;
   if (typeof window !== "undefined") {
     window.localStorage.setItem(GAME_OF_LIFE_PAUSED_KEY, next ? "1" : "0");
-    window.dispatchEvent(
-      new CustomEvent(GAME_OF_LIFE_EVENT, { detail: next }),
-    );
+    window.dispatchEvent(new CustomEvent(GAME_OF_LIFE_EVENT, { detail: next }));
   }
 }

@@ -11,17 +11,17 @@ type ProjectMediaItem = {
 };
 
 const mediaByProject: Record<string, ProjectMediaItem[]> = {
-  Daemon: [
-    { title: "Daemon", type: "video", src: "/projects/daemon1.mp4" },
-  ],
-  GETrekt: [
-    { title: "GETrekt", type: "video", src: "/projects/getrekt.mp4" },
-  ],
+  Daemon: [{ title: "Daemon", type: "video", src: "/projects/daemon1.mp4" }],
+  GETrekt: [{ title: "GETrekt", type: "video", src: "/projects/getrekt.mp4" }],
   Lodestone: [
     { title: "Lodestone", type: "video", src: "/projects/lodestone_demo.mp4" },
   ],
   lofi_radio_man: [
-    { title: "lofi_radio_man", type: "image", src: "/projects/lofi_radio_man.jpg" },
+    {
+      title: "lofi_radio_man",
+      type: "image",
+      src: "/projects/lofi_radio_man.jpg",
+    },
   ],
   music_playr: [
     { title: "music_playr", type: "image", src: "/projects/music_playr.png" },
@@ -82,7 +82,9 @@ type ProjectMediaProps = {
 
 export function ProjectMedia({ projectTitle }: ProjectMediaProps) {
   const media = mediaByProject[projectTitle];
-  const [selectedMedia, setSelectedMedia] = useState<ProjectMediaItem | null>(null);
+  const [selectedMedia, setSelectedMedia] = useState<ProjectMediaItem | null>(
+    null,
+  );
   const [isVisible, setIsVisible] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const transitionTimeoutRef = useRef<number | null>(null);
@@ -148,7 +150,10 @@ export function ProjectMedia({ projectTitle }: ProjectMediaProps) {
     <>
       <div className="mt-4 grid max-w-md grid-cols-1 gap-3">
         {media.map((item) => (
-          <figure key={item.src} className="overflow-hidden border border-line bg-surface">
+          <figure
+            key={item.src}
+            className="overflow-hidden border border-line bg-surface"
+          >
             <button
               type="button"
               aria-label={`Open ${item.title} for a closer look`}
@@ -174,7 +179,6 @@ export function ProjectMedia({ projectTitle }: ProjectMediaProps) {
                 )}
               </div>
             </button>
-
           </figure>
         ))}
       </div>

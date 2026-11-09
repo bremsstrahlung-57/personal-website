@@ -16,7 +16,5 @@ export async function RepoStats({ href }: { href: string }) {
     `updated ${formatter.format(new Date(stats.pushedAt))}`,
   ].filter(Boolean);
 
-  return (
-    <p className="mb-2 text-xs text-muted">{parts.join(" · ")}</p>
-  );
+  return <p className="mb-2 text-xs text-muted">{parts.join(" · ")}</p>;
 }

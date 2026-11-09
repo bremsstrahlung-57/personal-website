@@ -5,7 +5,8 @@ import Footer from "./Footer";
 import { CommandPaletteTrigger } from "./CommandPalette";
 import { GameOfLifeToggle } from "./GameOfLifeToggle";
 import { BackToTop } from "./BackToTop";
-import { CrtToggle } from "./CrtToggle";
+
+
 
 type SiteShellProps = {
   children: ReactNode;
@@ -25,26 +26,21 @@ export function SiteShell({ children }: SiteShellProps) {
       </a>
       <GameOfLifeToggle />
       <BackToTop />
-      <CrtToggle />
+
       <div className="mx-auto w-full max-w-5xl">
-        <nav aria-label="primary" className="mb-8 flex items-center justify-between text-xs text-muted sm:text-sm">
-          <Link
-            href="/"
-            className="transition-colors hover:text-ink"
-          >
+
+        <nav
+          aria-label="primary"
+          className="mb-8 flex items-center justify-between text-xs text-muted sm:text-sm"
+        >
+          <Link href="/" className="transition-colors hover:text-ink">
             [ bremsstrahlung ]
           </Link>
           <div className="flex items-center gap-4 sm:gap-6">
-            <Link
-              href="/projects"
-              className="transition-colors hover:text-ink"
-            >
+            <Link href="/projects" className="transition-colors hover:text-ink">
               [ projects ]
             </Link>
-            <Link
-              href="/writing"
-              className="transition-colors hover:text-ink"
-            >
+            <Link href="/writing" className="transition-colors hover:text-ink">
               [ writing ]
             </Link>
             <CommandPaletteTrigger />

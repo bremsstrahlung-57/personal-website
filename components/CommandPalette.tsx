@@ -2,10 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  isGameOfLifePaused,
-  setGameOfLifePaused,
-} from "@/lib/gameOfLife";
+import { isGameOfLifePaused, setGameOfLifePaused } from "@/lib/gameOfLife";
 
 import { isCrtOn, setCrt } from "@/lib/crt";
 import { isPaperOn, setPaper } from "@/lib/paper";
@@ -34,6 +31,7 @@ export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
+  const [themeIsDark, setThemeIsDark] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
 
@@ -43,20 +41,55 @@ export function CommandPalette() {
   }, []);
 
   const commands = useMemo<Command[]>(() => {
-    const external = (url: string) => () => window.open(url, "_blank", "noopener");
+    const external = (url: string) => () =>
+      window.open(url, "_blank", "noopener");
     return [
-      { id: "home", label: "go home", hint: "/ · g h", run: () => router.push("/") },
-      { id: "projects", label: "go to projects", hint: "/projects · g p", run: () => router.push("/projects") },
-      { id: "writing", label: "go to writing", hint: "/writing · g w", run: () => router.push("/writing") },
+      {
+        id: "home",
+        label: "go home",
+        hint: "/ · g h",
+        run: () => router.push("/"),
+      },
+      {
+        id: "projects",
+        label: "go to projects",
+        hint: "/projects · g p",
+        run: () => router.push("/projects"),
+      },
+      {
+        id: "writing",
+        label: "go to writing",
+        hint: "/writing · g w",
+        run: () => router.push("/writing"),
+      },
       {
         id: "theme",
-        label: "toggle dark mode",
+        label: themeIsDark ? "switch to light mode" : "switch to dark mode",
         hint: "theme",
         // Footer owns the theme state, so drive its switch rather than duplicating it.
         run: () =>
           document
-            .querySelector<HTMLInputElement>('input[aria-label="Toggle dark mode"]')
+            .querySelector<HTMLInputElement>(
+              'input[data-theme-toggle]',
+            )
             ?.click(),
+      },
+      {
+        id: "resume-view",
+        label: "view resume",
+        hint: "resume pdf",
+        run: external("/resume/sagar_resume_wth.pdf"),
+      },
+      {
+        id: "resume-download",
+        label: "download resume pdf",
+        hint: "resume download",
+        run: () => {
+          const link = document.createElement("a");
+          link.href = "/resume/sagar_resume_wth.pdf";
+          link.download = "sagar-sharma-resume.pdf";
+          link.click();
+        },
       },
       {
         id: "animation",
@@ -100,11 +133,26 @@ export function CommandPalette() {
         hint: "texture",
         run: () => setPaper(!isPaperOn()),
       },
-      { id: "github", label: "open github", hint: "external", run: external("https://github.com/bremsstrahlung-57") },
-      { id: "twitter", label: "open twitter/x", hint: "external", run: external("https://x.com/sagar0x5") },
-      { id: "linkedin", label: "open linkedin", hint: "external", run: external("https://www.linkedin.com/in/sagar-sharma-20a467262/") },
+      {
+        id: "github",
+        label: "open github",
+        hint: "external",
+        run: external("https://github.com/bremsstrahlung-57"),
+      },
+      {
+        id: "twitter",
+        label: "open twitter/x",
+        hint: "external",
+        run: external("https://x.com/sagar0x5"),
+      },
+      {
+        id: "linkedin",
+        label: "open linkedin",
+        hint: "external",
+        run: external("https://www.linkedin.com/in/sagar-sharma-20a467262/"),
+      },
     ];
-  }, [router]);
+  }, [router, themeIsDark]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -117,12 +165,18 @@ export function CommandPalette() {
 
   useEffect(() => {
     // "g" then p / w / h within a second jumps between pages.
-    const goTo: Record<string, string> = { p: "/projects", w: "/writing", h: "/" };
+    const goTo: Record<string, string> = {
+      p: "/projects",
+      w: "/writing",
+      h: "/",
+    };
     let armedUntil = 0;
     const onGo = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
       if (
-        event.ctrlKey || event.metaKey || event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
         target?.isContentEditable ||
         ["INPUT", "TEXTAREA", "SELECT"].includes(target?.tagName ?? "") ||
         document.querySelector('[role="dialog"]')
@@ -143,6 +197,7 @@ export function CommandPalette() {
     window.addEventListener("keydown", onGo);
 
     const openPalette = () => {
+      setThemeIsDark(document.documentElement.classList.contains("dark"));
       returnFocus.current = document.activeElement as HTMLElement | null;
       setQuery("");
       setActive(0);
@@ -158,7 +213,12 @@ export function CommandPalette() {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         openPalette();
-      } else if (event.key === "/" && !typing && !event.ctrlKey && !event.metaKey) {
+      } else if (
+        event.key === "/" &&
+        !typing &&
+        !event.ctrlKey &&
+        !event.metaKey
+      ) {
         event.preventDefault();
         openPalette();
       }
@@ -178,7 +238,6 @@ export function CommandPalette() {
   }, [open]);
 
   if (!open) return null;
-
 
   const run = (command?: Command) => {
     if (!command) return;
@@ -225,8 +284,19 @@ export function CommandPalette() {
             fill="none"
             className="h-4 w-4 shrink-0 text-faint"
           >
-            <circle cx="8.75" cy="8.75" r="5.75" stroke="currentColor" strokeWidth="1.5" />
-            <path d="m13 13 4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            <circle
+              cx="8.75"
+              cy="8.75"
+              r="5.75"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+            <path
+              d="m13 13 4 4"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
           </svg>
           <input
             ref={inputRef}
@@ -254,7 +324,9 @@ export function CommandPalette() {
           className="max-h-[min(60vh,420px)] overflow-y-auto p-2"
         >
           {results.length === 0 ? (
-            <li className="px-3 py-8 text-center text-sm text-faint">No matching commands</li>
+            <li className="px-3 py-8 text-center text-sm text-faint">
+              No matching commands
+            </li>
           ) : (
             results.map((command, i) => (
               <li
@@ -290,11 +362,19 @@ export function CommandPalette() {
           <span>g then p / w / h jumps to a page</span>
           <span className="flex items-center gap-2">
             <span>
-              <kbd className="rounded-sm border border-line bg-page px-1 py-0.5">↑</kbd>{" "}
-              <kbd className="rounded-sm border border-line bg-page px-1 py-0.5">↓</kbd> select
+              <kbd className="rounded-sm border border-line bg-page px-1 py-0.5">
+                ↑
+              </kbd>{" "}
+              <kbd className="rounded-sm border border-line bg-page px-1 py-0.5">
+                ↓
+              </kbd>{" "}
+              select
             </span>
             <span>
-              <kbd className="rounded-sm border border-line bg-page px-1 py-0.5">↵</kbd> run
+              <kbd className="rounded-sm border border-line bg-page px-1 py-0.5">
+                ↵
+              </kbd>{" "}
+              run
             </span>
           </span>
         </div>

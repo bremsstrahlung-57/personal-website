@@ -42,7 +42,11 @@ export function CopyInstallCommand({ command }: CopyInstallCommandProps) {
         </svg>
       </button>
       <span aria-live="polite" className="text-xs text-muted">
-        {status === "copied" ? "copied" : status === "error" ? "copy failed" : ""}
+        {status === "copied"
+          ? "copied"
+          : status === "error"
+            ? "copy failed"
+            : ""}
       </span>
     </div>
   );

@@ -8,7 +8,13 @@ import {
   type BackgroundMode,
 } from "@/lib/background";
 
-type Particle = { x: number; y: number; radius: number; speed: number; phase: number };
+type Particle = {
+  x: number;
+  y: number;
+  radius: number;
+  speed: number;
+  phase: number;
+};
 type FlowParticle = { x: number; y: number };
 
 const CELL_SIZE = 14;
@@ -44,7 +50,10 @@ export function GameOfLifeBackground() {
     const seedParticles = () => {
       const count = Math.min(
         90,
-        Math.max(36, Math.floor((window.innerWidth * window.innerHeight) / 24000)),
+        Math.max(
+          36,
+          Math.floor((window.innerWidth * window.innerHeight) / 24000),
+        ),
       );
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * window.innerWidth,
@@ -58,7 +67,10 @@ export function GameOfLifeBackground() {
     const seedFlowParticles = () => {
       const count = Math.min(
         220,
-        Math.max(100, Math.floor((window.innerWidth * window.innerHeight) / 10000)),
+        Math.max(
+          100,
+          Math.floor((window.innerWidth * window.innerHeight) / 10000),
+        ),
       );
       flowParticles = Array.from({ length: count }, () => ({
         x: Math.random() * window.innerWidth,
@@ -242,9 +254,7 @@ export function GameOfLifeBackground() {
 
     const sync = () => {
       const shouldRun =
-        !document.hidden &&
-        modeRef.current !== "off" &&
-        !isPausedRef.current;
+        !document.hidden && modeRef.current !== "off" && !isPausedRef.current;
 
       if (shouldRun && !running) {
         running = true;
