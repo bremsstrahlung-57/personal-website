@@ -31,12 +31,12 @@ export function SiteShell({ children }: SiteShellProps) {
 
         <nav
           aria-label="primary"
-          className="mb-8 flex items-center justify-between text-xs text-muted sm:text-sm"
+          className="mb-8 flex flex-wrap items-center justify-between gap-y-3 text-xs text-muted sm:text-sm"
         >
           <Link href="/" className="transition-colors hover:text-ink">
             [ bremsstrahlung ]
           </Link>
-          <div className="flex items-center gap-4 sm:gap-6">
+          <div className="ml-auto flex items-center gap-2 sm:gap-6">
             <Link href="/projects" className="transition-colors hover:text-ink">
               [ projects ]
             </Link>

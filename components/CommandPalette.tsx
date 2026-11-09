@@ -19,9 +19,10 @@ export function CommandPaletteTrigger() {
       aria-label="open command palette"
       onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
       title="Ctrl K, or press /"
-      className="button button-float hidden !px-2 !py-1 !text-[10px] sm:inline-block"
+      className="button button-float !px-2 !py-1 !text-[10px]"
     >
-      Ctrl K
+      <span className="sm:hidden">search</span>
+      <span className="hidden sm:inline">Ctrl K</span>
     </button>
   );
 }
