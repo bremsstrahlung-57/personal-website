@@ -65,13 +65,6 @@ export default function Hero() {
           >
             resume ↗
           </a>
-          <a
-            className="link-dashed text-accent"
-            href="/resume/sagar_resume_wth.pdf"
-            download="sagar-sharma-resume.pdf"
-          >
-            pdf ↓
-          </a>
 
           <a className="link-dashed text-accent" href="mailto:sagarsharma.ai@protonmail.com">
             email ↗
