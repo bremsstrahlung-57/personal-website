@@ -2,7 +2,7 @@ export type BackgroundMode = "life" | "drift" | "flow" | "off";
 
 export const BACKGROUND_EVENT = "background:change";
 const BACKGROUND_KEY = "background";
-let mode: BackgroundMode = "flow";
+let mode: BackgroundMode = "life";
 
 export function initBackgroundMode(): BackgroundMode {
   if (typeof window === "undefined") return mode;
@@ -15,9 +15,9 @@ export function initBackgroundMode(): BackgroundMode {
       stored === "flow" ||
       stored === "off"
         ? stored
-        : "flow";
+        : "life";
   } catch {
-    mode = "flow";
+    mode = "life";
   }
   return mode;
 }
