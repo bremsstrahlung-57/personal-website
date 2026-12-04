@@ -79,7 +79,7 @@ export function CommandPalette() {
         id: "resume-view",
         label: "view resume",
         hint: "resume pdf",
-        run: external("/resume/sagar_resume_wth.pdf"),
+        run: external("/resume/resume.pdf"),
       },
       {
         id: "resume-download",
@@ -87,7 +87,7 @@ export function CommandPalette() {
         hint: "resume download",
         run: () => {
           const link = document.createElement("a");
-          link.href = "/resume/sagar_resume_wth.pdf";
+          link.href = "/resume/resume.pdf";
           link.download = "sagar-sharma-resume.pdf";
           link.click();
         },

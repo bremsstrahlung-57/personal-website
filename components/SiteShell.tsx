@@ -27,7 +27,7 @@ export function SiteShell({ children }: SiteShellProps) {
       <GameOfLifeToggle />
       <BackToTop />
 
-      <div className="mx-auto w-full max-w-5xl">
+      <div className="mx-auto w-full max-w-3xl">
 
         <nav
           aria-label="primary"
