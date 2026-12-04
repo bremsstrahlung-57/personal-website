@@ -1,15 +1,10 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { projects, slugify } from "@/data/portfolio";
+import { featuredProjects, projects, slugify } from "@/data/portfolio";
+import { ModelSizePreview } from "./ModelSizePreview";
 import { ProjectMedia } from "./ProjectMedia";
 import { RepoStats } from "./RepoStats";
 
-const featuredTitles = [
-  "Daemon",
-  "Lodestone",
-  "minimalist-ui-skill",
-  "GETrekt",
-];
 
 function ProjectCards({ items }: { items: typeof projects }) {
   return (
@@ -50,7 +45,17 @@ function ProjectCards({ items }: { items: typeof projects }) {
               <RepoStats href={project.href} />
             </div>
             <div className="relative z-10 mt-auto pt-2">
-              <ProjectMedia projectTitle={project.title} />
+              {project.modelSize ? (
+                <div className="mt-4 border border-line p-1.5">
+                  <ModelSizePreview {...project.modelSize} />
+                </div>
+              ) : (
+                <ProjectMedia
+                  projectTitle={project.title}
+                  demo={project.demo}
+                  sizes="(min-width: 768px) 280px, (min-width: 640px) 448px, calc(100vw - 80px)"
+                />
+              )}
             </div>
           </article>
         </li>
@@ -60,11 +65,8 @@ function ProjectCards({ items }: { items: typeof projects }) {
 }
 
 export function ProjectList() {
-  const featuredProjects = featuredTitles
-    .map((title) => projects.find((project) => project.title === title))
-    .filter((project) => project !== undefined);
   const smallerProjects = projects.filter(
-    (project) => !featuredTitles.includes(project.title),
+    (project) => !featuredProjects.includes(project),
   );
 
   return (
@@ -73,7 +75,7 @@ export function ProjectList() {
       <ProjectCards items={featuredProjects} />
       <details className="mt-12 border-t border-line pt-6">
         <summary className="w-fit cursor-pointer text-xl font-semibold text-ink marker:text-accent focus-visible:outline-accent">
-          Smaller stuff ({smallerProjects.length})
+          Other stuff ({smallerProjects.length})
         </summary>
         <ProjectCards items={smallerProjects} />
       </details>

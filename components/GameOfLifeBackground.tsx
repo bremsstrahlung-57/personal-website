@@ -18,7 +18,7 @@ type Particle = {
 type FlowParticle = { x: number; y: number };
 
 const CELL_SIZE = 14;
-const LIFE_FRAME_MS = 140;
+const LIFE_FRAME_MS = 280;
 const DRIFT_FRAME_MS = 40;
 const FLOW_FRAME_MS = 32;
 

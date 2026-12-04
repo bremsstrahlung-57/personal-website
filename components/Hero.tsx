@@ -1,25 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ContentSection } from "./ContentSection";
 import Heading from "./heading";
-import RandomImage from "./RandomImage";
-
 import CommitGraph from "./CommitGraph";
-import { slugify, writings } from "@/data/portfolio";
-
-const projectPreviews = [
-  {
-    title: "CNN compression for edge deployment",
-    summary: "Made ResNet-18 15.5× smaller with about a one-point drop in accuracy. Removing weights alone didn’t make it smaller or faster.",
-  },
-  {
-    title: "Daemon",
-    summary: "A Clippy-inspired desktop assistant I prototyped in Rust. Running the vision model locally was one of the hardest parts.",
-  },
-  {
-    title: "GETrekt",
-    summary: "I wrote an HTTP server in C to learn what web frameworks handle for me. Setting up the server and structuring the API took the most work.",
-  },
-];
+import { ModelSizePreview } from "./ModelSizePreview";
+import { featuredProjects, slugify, writings } from "@/data/portfolio";
 
 /*
 const books = [
@@ -55,6 +40,8 @@ const books = [
 */
 
 export default function Hero() {
+  const [leadProject, ...otherProjects] = featuredProjects;
+
   return (
     <div
       id="out"
@@ -96,45 +83,68 @@ export default function Hero() {
           Selected projects
         </h2>
         <ul className="mt-4 grid gap-3 md:grid-cols-3">
-          <li className="grid min-w-0 border border-line bg-surface sm:grid-cols-2 md:col-span-3">
-            <Link
-              href="/projects/lodestone"
-              aria-labelledby="lodestone-title"
-              className="group flex flex-col justify-center p-4 sm:p-5"
-            >
-              <h3 id="lodestone-title" className="text-lg font-semibold group-hover:text-accent">
-                Lodestone
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                I wanted to find files by what was in them, not by what I’d
-                named them. Lodestone searches by meaning, entirely on my machine.
-              </p>
-            </Link>
-            <div className="px-4 pb-4 sm:flex sm:items-center sm:py-4 sm:pl-0">
-              <video
-                src="/projects/lodestone_demo.mp4"
-                aria-label="Lodestone file search demo"
-                className="aspect-video w-full bg-page object-contain"
-                controls
-                muted
-                playsInline
-                preload="metadata"
-              />
-            </div>
-          </li>
-          {projectPreviews.map(({ title, summary }) => {
+          {leadProject && (
+            <li className={`grid min-w-0 border border-line bg-surface md:col-span-3 ${leadProject.demo ? "sm:grid-cols-[2fr_3fr]" : ""}`}>
+              <Link
+                href={`/projects/${slugify(leadProject.title)}`}
+                aria-labelledby="lead-project-title"
+                className="group flex min-w-0 flex-col justify-center p-5 sm:p-6"
+              >
+                <h3 id="lead-project-title" className="text-2xl font-semibold text-ink group-hover:text-accent">
+                  {leadProject.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-faint">
+                  {leadProject.description}
+                </p>
+              </Link>
+              {leadProject.demo && (
+                <div className="min-w-0 self-center px-3 pb-3 sm:py-3 sm:pl-0">
+                  <video
+                    src={leadProject.demo.src}
+                    poster={leadProject.demo.poster}
+                    aria-label={`${leadProject.title} demo`}
+                    className="aspect-video w-full bg-page object-contain"
+                    controls
+                    muted
+                    playsInline
+                    preload="none"
+                  />
+                </div>
+              )}
+            </li>
+          )}
+          {otherProjects.map(({ title, description, demo, modelSize }) => {
             const slug = slugify(title);
             return (
               <li key={slug} className="min-w-0">
                 <Link
                   href={`/projects/${slug}`}
                   aria-labelledby={`${slug}-title`}
-                  className="group block h-full border border-line bg-surface p-4 hover:border-accent"
+                  className="group flex h-full flex-col border border-line bg-surface hover:border-accent"
                 >
-                  <h3 id={`${slug}-title`} className="font-semibold leading-snug group-hover:text-accent">
-                    {title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{summary}</p>
+                  {(modelSize || demo) && (
+                    <div className="border-b border-line p-1.5">
+                      {modelSize ? (
+                        <ModelSizePreview {...modelSize} />
+                      ) : demo && (
+                        <div className="relative aspect-video overflow-hidden bg-page">
+                          <Image
+                            src={demo.poster}
+                            alt=""
+                            fill
+                            sizes="(min-width: 768px) 235px, (min-width: 640px) calc(100vw - 140px), calc(100vw - 84px)"
+                            className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.04]"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  <div className="p-4">
+                    <h3 id={`${slug}-title`} className="text-base font-semibold leading-snug text-ink group-hover:text-accent">
+                      {title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-faint">{description}</p>
+                  </div>
                 </Link>
               </li>
             );
@@ -181,11 +191,13 @@ export default function Hero() {
       </section>
       */}
 
-      <div className="flex w-full justify-center pt-16 pb-4">
-        <div className="w-72 border-t border-solid border-line" />
-      </div>
+      <section className="mt-12 border-t border-line pt-6" aria-labelledby="image-shelf">
+        <h2 id="image-shelf" className="text-2xl font-bold">Image shelf</h2>
+        <Link href="/images" prefetch={false} className="link-dashed inline-flex min-h-10 items-center text-sm text-accent">
+          Open the image shelf →
+        </Link>
 
-      <RandomImage />
+      </section>
     </div>
   );
 }

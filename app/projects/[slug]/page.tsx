@@ -133,7 +133,7 @@ export default async function ProjectPage({
         ) : null}
 
         <div className="pt-6">
-          <ProjectMedia projectTitle={project.title} />
+          <ProjectMedia projectTitle={project.title} demo={project.demo} />
         </div>
 
         <nav
