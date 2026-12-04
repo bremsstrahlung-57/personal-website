@@ -10,6 +10,8 @@ export type PortfolioItem = {
   broke?: string;
   live?: string;
   install?: string;
+  demo?: { src: string; poster: string };
+  modelSize?: { baselineMb: number; compressedMb: number };
   benchmarks?: { label: string; result: string }[];
 };
 
@@ -19,6 +21,8 @@ export const slugify = (title: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+const resnetSize = { baselineMb: 44.77, compressedMb: 2.76 };
+
 export const projects: PortfolioItem[] = [
   {
     title: "Daemon",
@@ -26,6 +30,7 @@ export const projects: PortfolioItem[] = [
     description:
       "An AI desktop assistant inspired by Clippy, built with Tauri.",
     meta: "rust · tauri",
+    demo: { src: "/projects/daemon1.mp4", poster: "/projects/daemon-card.webp" },
     why: "I first imagined a Clippy-like assistant powered by AI. I left the early Rust version when it became difficult, then returned to it for an OpenAI hackathon that allowed continuing an existing project as long as the main work happened during the event. I used the hackathon to build a basic implementation, though it is still unfinished.",
     broke:
       "Getting Moondream to install and run locally, and managing the chat and input windows, were the hardest parts. I was also new to Rust, which slowed the work.",
@@ -40,6 +45,10 @@ export const projects: PortfolioItem[] = [
     broke:
       "The hardest parts were improving retrieval and deciding what to store in SQLite alongside Qdrant. Keeping full file contents in SQLite as well as data in Qdrant duplicates storage, and running everything in Docker uses a lot of memory. I would like to optimize both.",
     install: "npm install -g lodestone-r",
+    demo: {
+      src: "/projects/lodestone_demo.mp4",
+      poster: "/projects/lodestone-card.webp",
+    },
   },
   {
     title: "CNN compression for edge deployment",
@@ -47,13 +56,14 @@ export const projects: PortfolioItem[] = [
     description:
       "A college study of pruning, quantization, and distillation for deploying ResNet-18 on CIFAR-10.",
     meta: "python · numpy · pytorch",
+    modelSize: resnetSize,
     why: "This was a college project measuring how model compression techniques affect accuracy, file size, and CPU inference speed.",
     broke:
       "The first challenge was fitting the baseline training run within Colab's compute limits. Runs at 200 and then 175 epochs crashed; 150 epochs completed.",
     benchmarks: [
       {
         label: "Baseline ResNet-18",
-        result: "95.34% top-1 accuracy · 44.77 MB · 28.2 ms CPU latency",
+        result: `95.34% top-1 accuracy · ${resnetSize.baselineMb} MB · 28.2 ms CPU latency`,
       },
       {
         label: "70% unstructured pruning",
@@ -66,8 +76,7 @@ export const projects: PortfolioItem[] = [
       },
       {
         label: "Structured pruning + INT8 quantization",
-        result:
-          "94.32% accuracy · 2.76 MB · 2.07× speedup · 15.5× smaller than baseline",
+        result: `94.32% accuracy · ${resnetSize.compressedMb} MB · 2.07× speedup · 15.5× smaller than baseline`,
       },
       {
         label: "Knowledge distillation",
@@ -81,6 +90,7 @@ export const projects: PortfolioItem[] = [
     description:
       "An HTTP server I built while following a low-level programming roadmap. I enjoyed making it.",
     meta: "c",
+    demo: { src: "/projects/getrekt.mp4", poster: "/projects/getrekt-poster.webp" },
     why: "I was following a low-level programming roadmap and wanted to learn how a basic HTTP server works.",
     broke:
       "Figuring out the HTTP server setup and how to structure the REST API took the most effort. The CRUD operations were more straightforward.",
@@ -142,6 +152,17 @@ export const projects: PortfolioItem[] = [
     broke: "I got stuck while building the reinforcement-learning environment.",
   },
 ];
+
+const featuredTitles = [
+  "Lodestone",
+  "CNN compression for edge deployment",
+  "Daemon",
+  "GETrekt",
+];
+
+export const featuredProjects = featuredTitles
+  .map((title) => projects.find((project) => project.title === title))
+  .filter((project) => project !== undefined);
 
 export const writings: PortfolioItem[] = [
   {

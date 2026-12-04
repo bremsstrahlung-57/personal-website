@@ -3,19 +3,15 @@
 import Image from "next/image";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { PortfolioItem } from "@/data/portfolio";
 
-type ProjectMediaItem = {
-  title: string;
-  type: "image" | "video";
-  src: string;
-};
+type ProjectMediaItem = { title: string; src: string } & (
+  | { type: "image" }
+  | { type: "video"; poster: string }
+);
 
 const mediaByProject: Record<string, ProjectMediaItem[]> = {
-  Daemon: [{ title: "Daemon", type: "video", src: "/projects/daemon1.mp4" }],
-  GETrekt: [{ title: "GETrekt", type: "video", src: "/projects/getrekt.mp4" }],
-  Lodestone: [
-    { title: "Lodestone", type: "video", src: "/projects/lodestone_demo.mp4" },
-  ],
+
   lofi_radio_man: [
     {
       title: "lofi_radio_man",
@@ -29,59 +25,21 @@ const mediaByProject: Record<string, ProjectMediaItem[]> = {
   Sunny: [{ title: "Sunny", type: "image", src: "/projects/sunny.png" }],
 };
 
-// Loads and plays only while on screen; the file is not requested until first view.
-function LazyVideo({
-  src,
-  label,
-  className,
-}: {
-  src: string;
-  label: string;
-  className: string;
-}) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    const video = ref.current;
-    if (!video) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setLoaded(true);
-          void video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      },
-      { rootMargin: "200px" },
-    );
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, [loaded]);
-
-  return (
-    <video
-      ref={ref}
-      src={loaded ? src : undefined}
-      autoPlay={loaded}
-      muted
-      loop
-      playsInline
-      preload="none"
-      aria-label={label}
-      className={className}
-    />
-  );
-}
 
 type ProjectMediaProps = {
   projectTitle: string;
+  demo?: PortfolioItem["demo"];
+  sizes?: string;
 };
 
-export function ProjectMedia({ projectTitle }: ProjectMediaProps) {
-  const media = mediaByProject[projectTitle];
+export function ProjectMedia({
+  projectTitle,
+  demo,
+  sizes = "(min-width: 512px) 448px, calc(100vw - 40px)",
+}: ProjectMediaProps) {
+  const media: ProjectMediaItem[] | undefined = demo
+    ? [{ title: projectTitle, type: "video", ...demo }]
+    : mediaByProject[projectTitle];
   const [selectedMedia, setSelectedMedia] = useState<ProjectMediaItem | null>(
     null,
   );
@@ -156,26 +114,22 @@ export function ProjectMedia({ projectTitle }: ProjectMediaProps) {
           >
             <button
               type="button"
-              aria-label={`Open ${item.title} for a closer look`}
-
+              aria-label={item.type === "video" ? `Play ${item.title} demo` : `Open ${item.title} for a closer look`}
               onClick={() => openMedia(item)}
-              className="group block w-full cursor-zoom-in border-0 bg-transparent p-0 text-left"
+              className={`group block w-full border-0 bg-transparent p-0 text-left ${item.type === "video" ? "cursor-pointer" : "cursor-zoom-in"}`}
             >
-              <div className="aspect-video w-full overflow-hidden">
-                {item.type === "video" ? (
-                  <LazyVideo
-                    src={item.src}
-                    label={item.title}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                ) : (
-                  <Image
-                    src={item.src}
-                    alt={item.title}
-                    width={640}
-                    height={360}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
+              <div className="relative aspect-video w-full overflow-hidden">
+                <Image
+                  src={item.type === "video" ? item.poster : item.src}
+                  alt=""
+                  fill
+                  sizes={sizes}
+                  className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
+                />
+                {item.type === "video" && (
+                  <span aria-hidden="true" className="absolute bottom-2 left-2 bg-surface px-2 py-1 text-xs text-ink">
+                    ▶ Play demo
+                  </span>
                 )}
               </div>
             </button>
@@ -208,6 +162,7 @@ export function ProjectMedia({ projectTitle }: ProjectMediaProps) {
               {selectedMedia.type === "video" ? (
                 <video
                   src={selectedMedia.src}
+                  poster={selectedMedia.poster}
                   autoPlay
                   muted
                   loop
@@ -221,6 +176,7 @@ export function ProjectMedia({ projectTitle }: ProjectMediaProps) {
                   alt={selectedMedia.title}
                   width={1600}
                   height={1000}
+                  sizes="68vw"
                   className="max-h-[64vh] max-w-[68vw] object-contain"
                 />
               )}
