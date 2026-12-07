@@ -307,109 +307,163 @@ input:hover:checked + .slider:before {
   box-shadow: 0 0.3em 0 var(--outline_color);
 }
 
-/* CRT mode: soft scanlines, a slow rolling band, phosphor glow, rounded tube corners. */
-.crt::before,
-.crt::after {
-  content: "";
+/* P4 phosphor stays white; the room around the tube stays nearly black. */
+.crt {
+  color-scheme: dark;
+  --gb-page: #080b09;
+  --gb-surface: #151a17;
+  --gb-ink: #edf1ec;
+  --gb-muted: #a9b4ab;
+  --gb-faint: #bdc8be;
+  --gb-line: #414c45;
+  --gb-accent: #c5d8cb;
+  --gb-accent-soft: #35433c;
+  --crt-bezel: #070907;
+  --crt-scanline: rgb(0 0 0 / 0.20);
+  --crt-falloff: rgb(0 0 0 / 0.52);
+  --crt-edge: rgb(0 0 0 / 0.46);
+}
+
+.crt:not(.dark) {
+  color-scheme: light;
+  --gb-page: #e1e8dd;
+  --gb-surface: #d6dfd2;
+  --gb-ink: #1c2821;
+  --gb-muted: #43574a;
+  --gb-faint: #384d40;
+  --gb-line: #8d9e90;
+  --gb-accent: #285740;
+  --gb-accent-soft: #b9cfc0;
+  --crt-bezel: #738178;
+  --crt-scanline: rgb(22 42 30 / 0.09);
+  --crt-falloff: rgb(22 42 30 / 0.19);
+  --crt-edge: rgb(22 42 30 / 0.20);
+}
+
+.crt body {
+  background-image: radial-gradient(ellipse 72% 76% at 50% 48%, rgb(237 241 236 / 0.04), transparent 76%);
+  background-attachment: fixed;
+}
+
+.crt #main {
+  text-shadow:
+    0 0 1px color-mix(in srgb, currentColor 30%, transparent),
+    0 0 4px color-mix(in srgb, currentColor 16%, transparent),
+    0 0 12px color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.crt #main :is(h1, h2) {
+  text-shadow:
+    0 0 1px color-mix(in srgb, currentColor 58%, transparent),
+    0 0 4px color-mix(in srgb, currentColor 32%, transparent),
+    0 0 12px color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.crt #main :is(svg, img) {
+  filter: drop-shadow(0 0 2px rgb(237 241 236 / 0.12));
+}
+
+.crt-display {
+  display: none;
+}
+
+.crt .crt-display {
+  --crt-dot: 1px;
+  --crt-period: calc(3 * var(--crt-dot));
+  display: block;
   position: fixed;
   inset: 0;
   z-index: 9999;
+  overflow: hidden;
   pointer-events: none;
+  border-radius: clamp(8px, 2.5vmin, 26px);
+  box-shadow: 0 0 0 32px var(--crt-bezel);
 }
 
-.crt::before {
-  background:
-    linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.07) 50%),
-    linear-gradient(
-      90deg,
-      rgba(255, 0, 0, 0.025),
-      rgba(0, 255, 0, 0.01),
-      rgba(0, 0, 255, 0.025)
-    );
-  background-size:
-    100% 3px,
-    6px 100%;
-  animation: crt-flicker 6s steps(1, end) infinite;
+.crt-raster,
+.crt-grain,
+.crt-display::before,
+.crt-display::after {
+  position: absolute;
+  inset: 0;
 }
 
-/* Rounded screen: the ring outside the rounded box paints the bezel in the corners. */
-.crt::after {
-  border-radius: clamp(20px, 3.5vmin, 44px);
-  box-shadow:
-    inset 0 0 90px rgba(0, 0, 0, 0.28),
-    inset 0 0 8px rgba(0, 0, 0, 0.35),
-    0 0 0 60px #0b0b0b;
+.crt-raster {
+  inset-block-start: calc(-1 * var(--crt-period));
+  background: repeating-linear-gradient(transparent 0 calc(2 * var(--crt-dot)), var(--crt-scanline) calc(2 * var(--crt-dot)) var(--crt-period));
 }
 
-.dark.crt::after {
-  box-shadow:
-    inset 0 0 110px rgba(0, 0, 0, 0.5),
-    inset 0 0 8px rgba(0, 0, 0, 0.5),
-    0 0 0 60px #000000;
-}
-
-.crt body::before {
+.crt-display::before {
   content: "";
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 120px;
-  z-index: 9998;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0),
-    rgba(255, 255, 255, 0.07) 60%,
-    rgba(0, 0, 0, 0.05)
-  );
-  transform: translateY(-130px);
-  animation: crt-roll 8s linear infinite;
+  background: repeating-linear-gradient(90deg,
+    rgb(255 0 0 / 0.06) 0 var(--crt-dot),
+    rgb(0 255 0 / 0.04) var(--crt-dot) calc(2 * var(--crt-dot)),
+    rgb(0 0 255 / 0.06) calc(2 * var(--crt-dot)) var(--crt-period));
+  mix-blend-mode: soft-light;
 }
 
-.dark.crt body::before {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0),
-    rgba(255, 255, 255, 0.06) 60%,
-    rgba(0, 0, 0, 0.1)
-  );
+.crt-grain {
+  inset: -128px;
+  background: url("/crt-grain.png") repeat;
+  opacity: 0.045;
 }
 
-/* Inherited, so every text node glows; 98.css windows keep their own black text. */
-.crt body {
-  text-shadow:
-    0 0 4px color-mix(in srgb, currentColor 40%, transparent),
-    0 0 12px color-mix(in srgb, var(--gb-accent) 30%, transparent);
+.crt-refresh {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 18dvh;
+  transform: translateY(-100%);
+  background: linear-gradient(transparent, rgb(255 255 255 / 0.035), transparent);
 }
 
-.dark.crt body {
-  text-shadow:
-    0 0 5px color-mix(in srgb, currentColor 55%, transparent),
-    0 0 16px color-mix(in srgb, var(--gb-accent) 55%, transparent);
+.crt-tear {
+  display: none;
+  position: absolute;
+  inset: var(--crt-tear-y, 50%) 0 auto;
+  height: var(--crt-dot);
+  background: linear-gradient(90deg, transparent 6%, rgb(237 241 236 / 0.09) 18% 71%, transparent 90%);
 }
 
-@keyframes crt-roll {
-  0%,
-  70% {
-    transform: translateY(-130px);
+.crt-display::after {
+  content: "";
+  background:
+    radial-gradient(ellipse at center, transparent 55%, var(--crt-falloff) 100%),
+    rgb(0 0 0 / var(--crt-jitter, 0));
+  box-shadow: inset 0 0 clamp(10px, 4vmin, 42px) var(--crt-edge);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .crt-display[data-running="true"] .crt-raster {
+    animation: crt-raster-drift 10s steps(3, end) infinite;
   }
-  100% {
-    transform: translateY(100vh);
+
+  .crt-display[data-running="true"] .crt-grain {
+    animation: crt-grain-shift 1s steps(3, end) infinite;
+  }
+
+  .crt-display[data-running="true"] .crt-refresh {
+    animation: crt-refresh-pass 7s linear infinite;
+  }
+
+  .crt-display[data-tear="on"] .crt-tear {
+    display: block;
   }
 }
 
-@keyframes crt-flicker {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  93% {
-    opacity: 0.94;
-  }
-  94% {
-    opacity: 1;
-  }
+@keyframes crt-raster-drift {
+  to { transform: translateY(var(--crt-period)); }
+}
+
+@keyframes crt-grain-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-63px, 37px); }
+  50% { transform: translate(25px, -53px); }
+  75% { transform: translate(67px, 17px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes crt-refresh-pass {
+  to { transform: translateY(100dvh); }
 }
 
 a:focus-visible,

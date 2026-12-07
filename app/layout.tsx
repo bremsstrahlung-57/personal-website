@@ -4,6 +4,7 @@ import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { GameOfLifeBackground } from "@/components/GameOfLifeBackground";
 import { CommandPalette } from "@/components/CommandPalette";
+import { CrtDisplay } from "@/components/CrtDisplay";
 import { Analytics } from "@vercel/analytics/next";
 
 const jetBrainsMono = JetBrains_Mono({
@@ -49,6 +50,7 @@ export default function RootLayout({
         <GameOfLifeBackground />
         {children}
         <CommandPalette />
+        <CrtDisplay />
         <Analytics />
       </body>
     </html>
