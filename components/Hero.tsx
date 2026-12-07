@@ -49,15 +49,12 @@ export default function Hero() {
     >
       <section id="hero" className="rise pt-8 text-ink md:pt-10">
         <Heading />
-        <p className="max-w-prose pt-4 text-base leading-relaxed text-ink">
-          I’m a third-year engineering student. I like building tools that run
-          locally and figuring out how they work underneath.
-        </p>
-        <p className="pt-2 text-sm text-ink">Open to work.</p>
-        <p className="pt-2 text-sm font-normal leading-relaxed text-muted">
+        {/*<p className="max-w-prose pt-4 text-base leading-relaxed text-ink">
+          unemployed engineer
+        </p>*/}
+        <p className="pt-6 text-sm text-ink">Open to work.</p>
+        <p className="pt-2 text-xs font-normal leading-relaxed text-muted">
           bremsstrahlung: radiation emitted when something fast gets forced to slow down.
-          <br />
-          relatable.
         </p>
         <div className="flex flex-wrap gap-x-5 gap-y-2 pt-5 text-sm">
           <a
@@ -80,7 +77,7 @@ export default function Hero() {
           id="selected-projects"
           className="w-fit border-b-2 border-dashed border-accent text-2xl font-bold"
         >
-          Selected projects
+          Projects
         </h2>
         <ul className="mt-4 grid gap-3 md:grid-cols-3">
           {leadProject && (
