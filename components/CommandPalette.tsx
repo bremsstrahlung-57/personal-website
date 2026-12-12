@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { projects, slugify, writings } from "@/data/portfolio";
 import { isGameOfLifePaused, setGameOfLifePaused } from "@/lib/gameOfLife";
 
 import { isCrtOn, setCrt } from "@/lib/crt";
@@ -19,7 +20,7 @@ export function CommandPaletteTrigger() {
       aria-label="open command palette"
       onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
       title="Ctrl K, or press /"
-      className="button button-float !px-2 !py-1 !text-[10px]"
+      className="button button-float !px-2 !py-1 !text-[10px] max-sm:min-w-0"
     >
       <span className="sm:hidden">search</span>
       <span className="hidden sm:inline">Ctrl K</span>
@@ -152,6 +153,24 @@ export function CommandPalette() {
         hint: "external",
         run: external("https://www.linkedin.com/in/sagar-sharma-20a467262/"),
       },
+      {
+        id: "images",
+        label: "open image shelf",
+        hint: "/images",
+        run: () => router.push("/images"),
+      },
+      ...projects.map(({ title, meta }) => ({
+        id: `project-${slugify(title)}`,
+        label: title,
+        hint: `project · ${meta}`,
+        run: () => router.push(`/projects/${slugify(title)}`),
+      })),
+      ...writings.map(({ title, meta, href }) => ({
+        id: `writing-${slugify(title)}`,
+        label: title,
+        hint: `writing ↗ · ${meta}`,
+        run: external(href),
+      })),
     ];
   }, [router, themeIsDark]);
 
@@ -238,6 +257,13 @@ export function CommandPalette() {
     if (open) inputRef.current?.focus();
   }, [open]);
 
+  useEffect(() => {
+    if (open && results[active]) {
+      document.getElementById(`palette-${results[active].id}`)
+        ?.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
+  }, [open, results, active]);
+
   if (!open) return null;
 
   const run = (command?: Command) => {
@@ -312,7 +338,8 @@ export function CommandPalette() {
             aria-activedescendant={
               results[active] ? `palette-${results[active].id}` : undefined
             }
-            placeholder="Type a command..."
+            aria-label="Search projects, writing and commands"
+            placeholder="Projects, writing, commands…"
             className="h-12 min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-faint"
           />
           <kbd className="hidden rounded-sm border border-line bg-page px-1.5 py-0.5 text-[10px] text-muted sm:inline-block">
@@ -326,7 +353,7 @@ export function CommandPalette() {
         >
           {results.length === 0 ? (
             <li className="px-3 py-8 text-center text-sm text-faint">
-              No matching commands
+              No matches. Try a title or a tool.
             </li>
           ) : (
             results.map((command, i) => (
@@ -353,8 +380,8 @@ export function CommandPalette() {
                 >
                   ↵
                 </span>
-                <span className="min-w-0 flex-1 truncate">{command.label}</span>
-                <span className="text-[11px] text-muted">{command.hint}</span>
+                <span className="min-w-0 flex-1 break-words">{command.label}</span>
+                <span className="max-w-[40%] text-right text-[11px] text-muted">{command.hint}</span>
               </li>
             ))
           )}

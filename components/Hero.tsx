@@ -1,10 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ContentSection } from "./ContentSection";
 import Heading from "./heading";
+import { CopyButton } from "./CopyButton";
 import CommitGraph from "./CommitGraph";
-import { ModelSizePreview } from "./ModelSizePreview";
-import { featuredProjects, slugify, writings } from "@/data/portfolio";
+import { ProjectIndex } from "./ProjectList";
+import { featuredProjects, writings } from "@/data/portfolio";
 
 /*
 const books = [
@@ -39,24 +39,27 @@ const books = [
 ];
 */
 
-export default function Hero() {
-  const [leadProject, ...otherProjects] = featuredProjects;
+const email = "sagarsharma.ai@protonmail.com";
 
+export default function Hero() {
   return (
     <div
       id="out"
       className="content-ground m-0 border-0 p-4 sm:p-6 md:p-8"
     >
-      <section id="hero" className="rise pt-8 text-ink md:pt-10">
+      <section id="hero" className="rise pt-3 text-center text-ink md:pt-5">
         <Heading />
-        {/*<p className="max-w-prose pt-4 text-base leading-relaxed text-ink">
-          unemployed engineer
-        </p>*/}
-        <p className="pt-6 text-sm text-ink">Open to work.</p>
-        <p className="pt-2 text-xs font-normal leading-relaxed text-muted">
+        <p className="pt-7 text-balance text-sm leading-relaxed sm:text-base">
+          Engineering student. working on ai, working with ai, building for people.
+        </p>
+        <p className="pt-2 text-balance text-xs font-normal leading-relaxed text-muted">
           bremsstrahlung: radiation emitted when something fast gets forced to slow down.
         </p>
-        <div className="flex flex-wrap gap-x-5 gap-y-2 pt-5 text-sm">
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-4 text-xs sm:gap-x-5 sm:text-sm">
+          <span className="inline-flex items-center justify-center gap-2 max-[359px]:w-full">
+            <span aria-hidden="true" className="h-2 w-2 bg-accent" />
+            Open to work
+          </span>
           <a
             className="link-dashed text-accent"
             href="/resume/resume.pdf"
@@ -66,9 +69,10 @@ export default function Hero() {
             resume ↗
           </a>
 
-          <a className="link-dashed text-accent" href="mailto:sagarsharma.ai@protonmail.com">
-            email ↗
-          </a>
+          <span className="inline-flex items-center">
+            <a className="link-dashed text-accent" href={`mailto:${email}`}>email ↗</a>
+            <CopyButton value={email} label="Copy email address" />
+          </span>
         </div>
       </section>
 
@@ -79,74 +83,7 @@ export default function Hero() {
         >
           Projects
         </h2>
-        <ul className="mt-4 grid gap-3 md:grid-cols-3">
-          {leadProject && (
-            <li className={`grid min-w-0 border border-line bg-surface md:col-span-3 ${leadProject.demo ? "sm:grid-cols-[2fr_3fr]" : ""}`}>
-              <Link
-                href={`/projects/${slugify(leadProject.title)}`}
-                aria-labelledby="lead-project-title"
-                className="group flex min-w-0 flex-col justify-center p-5 sm:p-6"
-              >
-                <h3 id="lead-project-title" className="text-2xl font-semibold text-ink group-hover:text-accent">
-                  {leadProject.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-faint">
-                  {leadProject.description}
-                </p>
-              </Link>
-              {leadProject.demo && (
-                <div className="min-w-0 self-center px-3 pb-3 sm:py-3 sm:pl-0">
-                  <video
-                    src={leadProject.demo.src}
-                    poster={leadProject.demo.poster}
-                    aria-label={`${leadProject.title} demo`}
-                    className="aspect-video w-full bg-page object-contain"
-                    controls
-                    muted
-                    playsInline
-                    preload="none"
-                  />
-                </div>
-              )}
-            </li>
-          )}
-          {otherProjects.map(({ title, description, demo, modelSize }) => {
-            const slug = slugify(title);
-            return (
-              <li key={slug} className="min-w-0">
-                <Link
-                  href={`/projects/${slug}`}
-                  aria-labelledby={`${slug}-title`}
-                  className="group flex h-full flex-col border border-line bg-surface hover:border-accent"
-                >
-                  {(modelSize || demo) && (
-                    <div className="border-b border-line p-1.5">
-                      {modelSize ? (
-                        <ModelSizePreview {...modelSize} />
-                      ) : demo && (
-                        <div className="relative aspect-video overflow-hidden bg-page">
-                          <Image
-                            src={demo.poster}
-                            alt=""
-                            fill
-                            sizes="(min-width: 768px) 235px, (min-width: 640px) calc(100vw - 140px), calc(100vw - 84px)"
-                            className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.04]"
-                          />
-                        </div>
-                      )}
-                    </div>
-                  )}
-                  <div className="p-4">
-                    <h3 id={`${slug}-title`} className="text-base font-semibold leading-snug text-ink group-hover:text-accent">
-                      {title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-faint">{description}</p>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <ProjectIndex items={featuredProjects} />
         <Link href="/projects" className="link-dashed mt-2 inline-flex min-h-10 items-center text-sm text-accent">
           Show more projects →
         </Link>
@@ -193,8 +130,19 @@ export default function Hero() {
         <Link href="/images" prefetch={false} className="link-dashed inline-flex min-h-10 items-center text-sm text-accent">
           Open the image shelf →
         </Link>
-
       </section>
+
+      <footer className="mt-16 pb-6 text-center">
+        <div aria-hidden="true" className="mb-5 flex items-center justify-center gap-3 text-accent">
+          <span className="w-16 border-t border-dashed border-current" />
+          <span className="h-2 w-2 rotate-45 bg-current" />
+          <span className="w-16 border-t border-dashed border-current" />
+        </div>
+        <blockquote className="mx-auto max-w-[48ch] text-balance text-sm italic leading-relaxed text-muted sm:text-base">
+          <span className="block font-medium text-ink">“the uncertainty ends when you act.</span>
+          Until then, you&apos;re just torturing yourself with&nbsp;possibilities.”
+        </blockquote>
+      </footer>
     </div>
   );
 }
