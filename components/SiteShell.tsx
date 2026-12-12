@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import Footer from "./Footer";
 
 import { CommandPaletteTrigger } from "./CommandPalette";
-import { GameOfLifeToggle } from "./GameOfLifeToggle";
 import { BackToTop } from "./BackToTop";
 
 
@@ -24,7 +23,6 @@ export function SiteShell({ children }: SiteShellProps) {
       >
         skip to content
       </a>
-      <GameOfLifeToggle />
       <BackToTop />
 
       <div className="mx-auto w-full max-w-3xl">
@@ -36,12 +34,12 @@ export function SiteShell({ children }: SiteShellProps) {
           <Link href="/" className="transition-colors hover:text-ink">
             [ bremsstrahlung ]
           </Link>
-          <div className="ml-auto flex items-center gap-2 sm:gap-6">
+          <div className="ml-auto flex items-center gap-3 sm:gap-6">
             <Link href="/projects" className="transition-colors hover:text-ink">
-              [ projects ]
+              <span className="hidden sm:inline">[ </span>projects<span className="hidden sm:inline"> ]</span>
             </Link>
             <Link href="/writing" className="transition-colors hover:text-ink">
-              [ writing ]
+              <span className="hidden sm:inline">[ </span>writing<span className="hidden sm:inline"> ]</span>
             </Link>
             <CommandPaletteTrigger />
           </div>

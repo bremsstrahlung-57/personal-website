@@ -189,14 +189,21 @@ const Heading = () => {
     <>
       <div className="flex w-full justify-center text-center">
         {!isDialogOpen && (
-          <h1 className="text-4xl font-extrabold leading-none tracking-tight text-ink sm:text-5xl md:text-6xl">
+          <h1 className="text-[clamp(1.5rem,7.6vw,3.75rem)] font-extrabold leading-none tracking-tight text-ink">
             <button
               ref={nameButtonRef}
               type="button"
               onClick={openDialog}
-              className="button name-trigger cornFlowerBlueBorder inline-block cursor-pointer px-6 py-3 text-center font-extrabold"
+              aria-haspopup="dialog"
+              title="Open a system message"
+              className="button name-trigger cornFlowerBlueBorder relative inline-block cursor-pointer text-center font-extrabold"
             >
               Sagar Sharma
+              <svg aria-hidden="true" viewBox="0 0 16 18" shapeRendering="crispEdges"
+                className="absolute bottom-[-0.3em] right-[0.35em] w-[0.78em]">
+                <path fill="#151515" d="M1 0h2v2h2v2h2v2h2v2h2v2h2v1H9v2h1v2h1v2H7v-2H6v-2H5v-1H4v1H3v1H1z"/>
+                <path fill="#fff" d="M2 1h1v2h2v2h2v2h2v2h2v1H8v3h1v2h1v1H8v-1H7v-2H6v-2H4v1H3v1H2z"/>
+              </svg>
             </button>
           </h1>
         )}
@@ -234,7 +241,7 @@ const Heading = () => {
                       )
                     }
                   />
-                  <p className="m-0 text-xl leading-relaxed">{dialogMessage}</p>
+                  <p aria-live="polite" className="m-0 text-xl leading-relaxed">{dialogMessage}</p>
                 </div>
                 <p
                   aria-live="polite"

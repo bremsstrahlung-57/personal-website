@@ -97,6 +97,81 @@ body {
   border-color: color-mix(in srgb, var(--gb-ink) 0%, transparent);
 }
 
+.project-index > li {
+  border-bottom: 1px solid var(--gb-line);
+}
+
+.project-index > li:first-child,
+.project-index > li:first-child .project-link {
+  border-top: 1px solid var(--gb-line);
+}
+
+.project-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 0.25rem;
+  text-align: left;
+  color: var(--gb-ink);
+}
+
+.project-row > :first-child {
+  flex: 1;
+}
+
+button.project-toggle {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font: inherit;
+}
+
+.project-row:is([data-active="true"], [aria-expanded="true"]) {
+  color: var(--gb-accent);
+}
+
+.project-link,
+.project-preview {
+  display: none;
+}
+
+@media (min-width: 768px) and (hover: hover) {
+  .project-index {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: 1.75rem;
+  }
+
+  .project-index > li {
+    display: contents;
+  }
+
+  .project-toggle,
+  .project-expanded {
+    display: none;
+  }
+
+  .project-link {
+    display: flex;
+    grid-column: 1;
+    /* fixed: leave room for the longest featured preview without moving the rows */
+    min-height: 5.5rem;
+    border-bottom: 1px solid var(--gb-line);
+    padding-inline: 0.75rem;
+  }
+
+  .project-link[data-active="true"] {
+    background: var(--gb-surface);
+    box-shadow: inset 2px 0 var(--gb-accent);
+  }
+
+  .project-preview {
+    display: block;
+    grid-column: 2;
+  }
+}
+
 .project-install-command {
   margin: 0;
   overflow-x: auto;
@@ -474,6 +549,23 @@ button:focus-visible {
 
 .name-trigger {
   font: inherit;
+  padding: 0.53em 0.85em;
+  box-shadow: none;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .name-trigger svg {
+    transition: transform 160ms ease-out;
+  }
+
+  .name-trigger:is(:hover, :focus-visible) svg {
+    transform: translate(-18%, -18%);
+  }
+
+  .name-trigger:active svg {
+    transform: translate(-18%, -18%) scale(0.85);
+  }
 }
 
 .name-trigger:focus:not(:focus-visible) {

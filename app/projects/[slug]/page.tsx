@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArchiveHeader } from "@/components/ArchiveHeader";
 import { ContentFrame } from "@/components/ContentFrame";
-import { CopyInstallCommand } from "@/components/CopyInstallCommand";
+import { CopyButton } from "@/components/CopyButton";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { RepoStats } from "@/components/RepoStats";
 import { SiteShell } from "@/components/SiteShell";
@@ -98,7 +98,7 @@ export default async function ProjectPage({
               <pre className="project-install-command min-w-0 flex-1 text-sm">
                 <code>{project.install}</code>
               </pre>
-              <CopyInstallCommand command={project.install} />
+              <CopyButton value={project.install} label="Copy install command" />
             </div>
           </section>
         ) : null}
