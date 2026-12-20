@@ -1,31 +1,28 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
 import "./globals.css";
 import { GameOfLifeBackground } from "@/components/GameOfLifeBackground";
 import { CommandPalette } from "@/components/CommandPalette";
 import { CrtDisplay } from "@/components/CrtDisplay";
 import { Analytics } from "@vercel/analytics/next";
+import { siteTitle, siteUrl } from "@/lib/site";
 
-const jetBrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
+const departureMono = localFont({
+  src: "../public/fonts/DepartureMonoNerdFontMono-Regular.otf",
+  variable: "--font-departure-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "http://localhost:3000",
-  ),
+  metadataBase: new URL(siteUrl),
   icons: {
     icon: "/favicon.jpg",
   },
-  title: "bremsstrahlung",
+  title: { default: siteTitle, template: `%s · ${siteTitle}` },
+  authors: [{ name: "Sagar Sharma" }],
   description:
-    "Sagar Sharma: third-year engineering student working on AI, systems and the web. Projects, research and writing.",
+    "Sagar Sharma (bremsstrahlung) is an engineering student building AI tools and systems software. Explore his projects, research and writing.",
 };
 
 export default function RootLayout({
@@ -45,7 +42,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${jetBrainsMono.variable} antialiased bg-page text-ink transition-colors duration-300`}
+        className={`${departureMono.variable} antialiased bg-page text-ink transition-colors duration-300`}
       >
         <GameOfLifeBackground />
         {children}

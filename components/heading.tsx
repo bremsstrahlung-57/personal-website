@@ -4,100 +4,48 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 const messages = [
-  // Philosophical
+  "yes, the name is a button",
+  "i wonder how you got here",
+  "what song did you last play twice in a row?",
+  "the second half of a song you always skip",
+  "somewhere in your photos is a menu from three years ago",
+  "i like websites that still have a guestbook",
+  "what was your first username?",
+  "there's a very good explanation on page 6 of a dead forum",
+  "the fix was in a comment with two upvotes",
+  "swarm it",
+  "e4. your turn now",
+  "i liked my position until it was my turn",
+  "that bishop's been on b7 the whole time",
+  "mate in 2. took me 14.",
+  "rematch? i know where i went wrong",
+  "three agents, one typo, two merge conflicts",
+  "the model has been thinking for 8 minutes about a yes or no question",
+  "i asked for a button. it made a dashboard.",
+  "the agent would like permission to run npm test",
+  "context window full. what were we doing?",
+  "this meeting could've been a voice note at 2x",
+  "i watched the whole video and still don't know what they sell",
+  "sent from the browser inside another app",
+  "the qr code leads to a photo of the menu",
+  "one pixel to the left. okay, back.",
+  "the hardest part was picking a font",
+  "i miss the little light that told you the hard drive was busy",
+  "a progress bar can lie to you. a fan can't.",
+  "that tab is open for a reason. probably.",
+  "what did you come online to do?",
   "is the project bad or just unfinished?",
-  "does your work know who it's trying to haunt?",
-  "what would you make if nobody could perceive it?",
-  "is this taste or trauma with a moodboard?",
-  "who are you performing clarity for?",
-  "what if your fear is just outdated data?",
-  "certainty is often just unchallenged belief",
-  "awareness is the only constant",
-  "is the self a place or a weather pattern?",
-  "identity is a group project with no rubric",
-  "the self is a story that updates in real time",
-  "you are a pattern that learned to question itself",
-  "what if meaning is handmade?",
-  "choice is the costume fate wears to parties",
-  "every answer becomes another room",
-  "you cannot step into the same mind twice",
-  "you are the observer and the observed",
-  "the ship of Theseus",
-  "you are temporary but your actions echo",
-
-  // Absurd / internet humour
-  "my bad, i was experiencing linear time",
-  "the vibes were miscalibrated",
-  "this is either growth or poor sleep",
-  "the abyss has seen your browsing history",
-  "the situation has developed textures",
-  "this feels illegal but continue",
-  "local person discovers pattern, ignores it",
-  "the lore runs deep",
-  "we are so back allegedly",
-  "unfortunately, the bit has consequences",
-  "this is above my pay grade spiritually",
-  "we continue, for legal reasons",
-  "my favourite conspiracy theory is that all my hard work will pay off",
-  "memory is just nostalgia with admin privileges",
-
-  // Existential
-  "you are still here, which is not nothing",
-  "the sun is a middle-aged star",
-  "morning always comes",
-  "this moment will never happen again",
-  "tiny steps still alter the timeline",
-  "to exist is to improvise badly",
-  "existence is weird, act accordingly",
-  "light is still there",
-  "the plot has not resolved yet",
-  "you are not separate from the story, you are the story",
-  "you are quietly becoming someone you needed before",
-
-  // Quiet encouragement
-  "try again, but softer this time",
-  "nothing blooms all year, be patient with yourself",
-  "the rebrand is internal",
-  "one day this will be a before photo",
-  "rest is part of the ritual",
-  "i didn't survive all that to be mid on purpose",
-  "be careful, you are becoming who you asked for",
-  "healing is embarrassingly non-linear",
-  "stay curious, stay silly, stay alive",
-
-  // Unusual words
-  "sonder",
-  "saudade",
-  "eudaimonia",
-  "anemoia",
-  "petrichor",
-  "hiraeth",
-  "vellichor",
-  "apricity",
-  "numinous",
-  "monachopsis",
-  "palimpsest",
-  "apophenia",
-  "kairos",
-  "lacuna",
-  "equanimity",
-  "transience",
-  "ineffable",
-  "liminal",
-
-  // Science / interesting facts
-  "the first computer bug was an actual moth",
-  "hot water can freeze faster than cold water",
-  "saturn could float in water if you had a big enough bathtub",
-  "cleopatra lived closer to the moon landing than to the pyramids",
+  "a sketch of a chair is usually better than the chair",
+  "what would you build for an audience of one?",
+  "the best part of a used book is someone else's argument in pencil",
+  "what's the oldest thing on your desk?",
+  "the sound of a train when you're nowhere near a station",
+  "a familiar street from the wrong end",
+  "you can tell who's home by the way they close the door",
+  "which room do you picture when someone says home?",
+  "the moon looks better in person",
   "sharks existed before trees",
-  "a day on venus is longer than its year",
-  "octopuses have three hearts",
-  "your brain named itself",
-  "the moon is drifting away from earth",
-  "the human body glows, just too faintly to see",
-  "space is completely silent",
-  "a teaspoon of neutron star would weigh billions of tons"
+  "the sun is a middle-aged star"
 ];
 
 const shuffleMessageIndexes = (avoidIndex?: number) => {
@@ -241,7 +189,15 @@ const Heading = () => {
                       )
                     }
                   />
-                  <p aria-live="polite" className="m-0 text-xl leading-relaxed">{dialogMessage}</p>
+                  {/* fixed: overlapping the messages reserves space for the tallest one at this width */}
+                  <div className="grid min-w-0 flex-1 items-center break-words text-xl leading-relaxed">
+                    {messages.map((message) => (
+                      <span key={message} aria-hidden="true" className="invisible col-start-1 row-start-1">
+                        {message}
+                      </span>
+                    ))}
+                    <p aria-live="polite" className="col-start-1 row-start-1 m-0">{dialogMessage}</p>
+                  </div>
                 </div>
                 <p
                   aria-live="polite"

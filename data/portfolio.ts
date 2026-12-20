@@ -25,6 +25,20 @@ const resnetSize = { baselineMb: 44.77, compressedMb: 2.76 };
 
 export const projects: PortfolioItem[] = [
   {
+    title: "Bob",
+    href: "https://github.com/bremsstrahlung-57/bob",
+    description: "A desktop file manager for Windows, Linux and macOS.",
+    meta: "rust · gpui · under development",
+  },
+  {
+    title: "Modelfoil",
+    href: "https://github.com/bremsstrahlung-57/ai-trading-cards",
+    live: "https://modelfoil.vercel.app/",
+    description:
+      "Browse AI models as trading cards and compare up to three side by side.",
+    meta: "next.js · react · tailwind css",
+  },
+  {
     title: "Daemon",
     href: "https://github.com/bremsstrahlung-57/daemon",
     description:
@@ -158,6 +172,7 @@ const featuredTitles = [
   "CNN compression for edge deployment",
   "Daemon",
   "GETrekt",
+  "Bob",
 ];
 
 export const featuredProjects = featuredTitles

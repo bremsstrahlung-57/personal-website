@@ -5,7 +5,8 @@ import { SiteShell } from "@/components/SiteShell";
 import { getShelfImages } from "@/lib/randomImages";
 
 export const metadata: Metadata = {
-  title: "Image shelf · bremsstrahlung",
+  title: "Image shelf",
+  alternates: { canonical: "/images" },
   description: "Game screenshots, odd memes, and other images I’ve kept around.",
 };
 

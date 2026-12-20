@@ -25,7 +25,7 @@ export function ProjectList() {
     <section className="pt-8">
       <h2 className="text-2xl font-semibold text-ink">Featured projects</h2>
       <ProjectIndex showStats items={featuredProjects} />
-      <details className="mt-12 border-t border-line pt-6">
+      <details open className="mt-12 border-t border-line pt-6">
         <summary className="w-fit cursor-pointer text-xl font-semibold text-ink marker:text-accent focus-visible:outline-accent">
           Other stuff ({smallerProjects.length})
         </summary>

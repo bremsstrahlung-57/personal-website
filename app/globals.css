@@ -77,7 +77,7 @@ body {
   min-height: 100vh;
   margin: 0;
   overflow-x: hidden;
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-departure-mono), monospace;
   font-weight: 400;
   background-color: var(--gb-page);
   transition:

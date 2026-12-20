@@ -4,6 +4,12 @@ import { ContentFrame } from "@/components/ContentFrame";
 import { SiteShell } from "@/components/SiteShell";
 import { writings } from "@/data/portfolio";
 
+export const metadata = {
+  title: "Research & writing",
+  description: "Sagar Sharma’s research and notes on AI models, NumPy and search algorithms.",
+  alternates: { canonical: "/writing" },
+};
+
 export default function WritingPage() {
   return (
     <SiteShell>

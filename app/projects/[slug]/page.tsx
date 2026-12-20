@@ -28,7 +28,8 @@ export async function generateMetadata({
   const project = findProject((await params).slug);
   if (!project) return {};
   return {
-    title: `${project.title} · bremsstrahlung`,
+    title: project.title,
+    alternates: { canonical: `/projects/${slugify(project.title)}` },
     description: project.description,
   };
 }

@@ -11,7 +11,10 @@ type ProjectMediaItem = { title: string; src: string } & (
 );
 
 const mediaByProject: Record<string, ProjectMediaItem[]> = {
-
+  Bob: [{ title: "Bob", type: "image", src: "/projects/bob.png" }],
+  Modelfoil: [
+    { title: "Modelfoil", type: "image", src: "/projects/modelfoil.png" },
+  ],
   lofi_radio_man: [
     {
       title: "lofi_radio_man",

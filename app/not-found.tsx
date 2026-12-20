@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SiteShell } from "@/components/SiteShell";
 
-export const metadata = { title: "404 · bremsstrahlung" };
+export const metadata = { title: "404" };
 
 export default function NotFound() {
   return (
