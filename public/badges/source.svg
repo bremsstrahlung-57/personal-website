@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31">
+  <title>View source</title>
+  <path fill="#092322" d="M0 0h88v31H0z"/>
+  <path fill="#88e0b2" d="M1 30V1h86v1H2v28zM6 7h22v15H6zm2 2v11h18V9zm5 14h8v2h-8z" fill-rule="evenodd"/>
+  <path stroke="#ffd082" fill="none" stroke-width="2" d="m11 12 3 3-3 3m5-1h6"/>
+  <g fill="#bef8bd" font-family="monospace" font-weight="bold">
+    <text x="34" y="13" font-size="10" letter-spacing="5">VIEW</text>
+    <text x="33" y="25" font-size="12" letter-spacing="1">SOURCE</text>
+  </g>
+</svg>

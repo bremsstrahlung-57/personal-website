@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ContentSection } from "./ContentSection";
 import { VisitCounter } from "./VisitCounter";
 import { TextPlanet } from "./TextPlanet";
@@ -154,6 +155,18 @@ export default async function Hero() {
         <div className="mt-8">
           <TextPlanet />
         </div>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+          <a href="/badges/bremsstrahlung.svg" download title="Download my 88×31 badge">
+            <Image src="/badges/bremsstrahlung.svg" width={88} height={31} alt="Download the bremsstrahlung badge" />
+          </a>
+          <Image src="/badges/caffeine.svg" width={88} height={31} alt="Powered by caffeine" />
+          <a href="https://github.com/bremsstrahlung-57/personal-website" title="View this site's source on GitHub">
+            <Image src="/badges/source.svg" width={88} height={31} alt="View source" />
+          </a>
+        </div>
+        <nav aria-label="Webring" className="mt-4 text-xs text-muted">
+          webring · <a className="link-dashed text-accent" href="https://v-os-portfolio-one.vercel.app/">visit v-os ↗</a>
+        </nav>
         <VisitCounter />
       </footer>
     </div>
