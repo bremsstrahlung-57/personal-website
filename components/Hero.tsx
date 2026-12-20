@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ContentSection } from "./ContentSection";
+import { VisitCounter } from "./VisitCounter";
+import { TextPlanet } from "./TextPlanet";
 import Heading from "./heading";
 import { CopyButton } from "./CopyButton";
 import CommitGraph from "./CommitGraph";
@@ -142,6 +144,10 @@ export default function Hero() {
           <span className="block font-medium text-ink">“the uncertainty ends when you act.</span>
           Until then, you&apos;re just torturing yourself with&nbsp;possibilities.”
         </blockquote>
+        <div className="mt-8">
+          <TextPlanet />
+        </div>
+        <VisitCounter />
       </footer>
     </div>
   );
