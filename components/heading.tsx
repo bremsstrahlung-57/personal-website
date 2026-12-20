@@ -85,7 +85,7 @@ const Heading = () => {
   }, []);
 
   const openDialog = () => {
-    setSession({ order: shuffleMessageIndexes(), cursor: 0 });
+    if (!session) setSession({ order: shuffleMessageIndexes(), cursor: 0 });
     setIsDialogOpen(true);
   };
 
@@ -135,18 +135,19 @@ const Heading = () => {
 
   return (
     <>
-      <div className="flex w-full justify-center text-center">
+      <div className="flex w-full text-center">
         {!isDialogOpen && (
-          <h1 className="text-[clamp(1.5rem,7.6vw,3.75rem)] font-extrabold leading-none tracking-tight text-ink">
+          <h1 className="text-[clamp(1.375rem,7vw,2.75rem)] md:text-[2.5rem] font-extrabold leading-none tracking-tight text-ink">
             <button
               ref={nameButtonRef}
               type="button"
               onClick={openDialog}
               aria-haspopup="dialog"
-              title="Open a system message"
+              title={session ? "Restore system message" : "Open a system message"}
               className="button name-trigger cornFlowerBlueBorder relative inline-block cursor-pointer text-center font-extrabold"
             >
               Sagar Sharma
+              {session && <span className="block pt-2 text-xs">↥ restore message</span>}
               <svg aria-hidden="true" viewBox="0 0 16 18" shapeRendering="crispEdges"
                 className="absolute bottom-[-0.3em] right-[0.35em] w-[0.78em]">
                 <path fill="#151515" d="M1 0h2v2h2v2h2v2h2v2h2v2h2v1H9v2h1v2h1v2H7v-2H6v-2H5v-1H4v1H3v1H1z"/>
@@ -166,6 +167,11 @@ const Heading = () => {
                   System message
                 </div>
                 <div className="title-bar-controls">
+                  <button
+                    type="button"
+                    aria-label="Minimize"
+                    onClick={() => setIsDialogOpen(false)}
+                  />
                   <button
                     ref={closeButtonRef}
                     type="button"

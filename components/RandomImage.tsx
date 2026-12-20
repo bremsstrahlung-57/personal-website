@@ -1,114 +1,45 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 
-const randomImage = (images: string[], currentImage?: string | null) => {
-  const nextImages = images.filter((image) => image !== currentImage);
-  return nextImages[Math.floor(Math.random() * nextImages.length)] ?? null;
-};
+type Photo = { src: string; alt: string };
 
-const RandomImage = () => {
-  const [imageSrc, setImageSrc] = useState<string | null>(null);
-  const [previousImageSrc, setPreviousImageSrc] = useState<string | null>(null);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const imagesRef = useRef<string[]>([]);
-  const imageSrcRef = useRef<string | null>(null);
-  const animationFrameRef = useRef<number | null>(null);
-  const transitionTimeoutRef = useRef<number | null>(null);
-
-  const changeImage = useCallback(() => {
-    const availableImages = imagesRef.current;
-    if (!availableImages.length) return;
-
-    const currentImage = imageSrcRef.current;
-    const nextImage = randomImage(availableImages, currentImage);
-    if (!nextImage) return;
-
-    setPreviousImageSrc(currentImage);
-    imageSrcRef.current = nextImage;
-    setImageSrc(nextImage);
-    setIsTransitioning(false);
-
-    if (animationFrameRef.current !== null) {
-      window.cancelAnimationFrame(animationFrameRef.current);
-    }
-    animationFrameRef.current = window.requestAnimationFrame(() => {
-      setIsTransitioning(true);
-      animationFrameRef.current = null;
-    });
-
-    if (transitionTimeoutRef.current !== null) {
-      window.clearTimeout(transitionTimeoutRef.current);
-    }
-    transitionTimeoutRef.current = window.setTimeout(() => {
-      setPreviousImageSrc(null);
-      setIsTransitioning(false);
-      transitionTimeoutRef.current = null;
-    }, 700);
-  }, []);
+export default function RandomImage({ photos }: { photos: Photo[] }) {
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    let isMounted = true;
+    const frame = requestAnimationFrame(() => setIndex(Math.floor(Math.random() * photos.length)));
+    return () => cancelAnimationFrame(frame);
+  }, [photos.length]);
 
-    const loadImages = async () => {
-      const response = await fetch("/api/random-images");
-      if (!response.ok) return;
+  if (!photos.length) return null;
 
-      const loadedImages = (await response.json()) as string[];
-      if (!isMounted || !loadedImages.length) return;
-
-      imagesRef.current = loadedImages;
-      const initialImage = randomImage(loadedImages);
-      if (!initialImage) return;
-
-      imageSrcRef.current = initialImage;
-      setImageSrc(initialImage);
-    };
-
-    void loadImages();
-
-    return () => {
-      isMounted = false;
-      if (animationFrameRef.current !== null) {
-        window.cancelAnimationFrame(animationFrameRef.current);
-      }
-      if (transitionTimeoutRef.current !== null) {
-        window.clearTimeout(transitionTimeoutRef.current);
-      }
-    };
-  }, []);
-
-  if (!imageSrc) return null;
+  function shuffle() {
+    const step = 1 + Math.floor(Math.random() * (photos.length - 1));
+    setIndex((index + step) % photos.length);
+  }
 
   return (
-    <div className="flex justify-center pt-8 pb-6 animate-in fade-in duration-1000">
+    <figure className="mx-auto w-52 max-w-full text-center">
       <button
         type="button"
+        onClick={shuffle}
         aria-label="Show another image"
-        title="Click to show another image"
-        onClick={changeImage}
-        className="group relative block max-w-full border-0 bg-transparent p-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        aria-describedby="photo-description"
+        className="relative block w-full rotate-3 border-0 bg-[#f9f5e7] p-2 text-[#38352e] shadow-[2px_4px_8px_#0004] hover:rotate-0 focus-visible:rotate-0 motion-safe:transition-transform"
       >
-        <div className="grid max-w-full transition-transform duration-300 group-hover:scale-[1.02]">
-          {previousImageSrc && (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={previousImageSrc}
-              alt=""
-              aria-hidden="true"
-              className={`col-start-1 row-start-1 max-w-full object-contain transition-opacity duration-700 ease-in-out ${isTransitioning ? "opacity-0" : "opacity-100"}`}
-            />
-          )}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={imageSrc}
-            alt=""
-            className={`col-start-1 row-start-1 max-w-full object-contain transition-opacity duration-700 ease-in-out ${previousImageSrc && !isTransitioning ? "opacity-0" : "opacity-100"}`}
-          />
-        </div>
+        <span aria-hidden="true" className="absolute -top-2 left-1/2 z-10 h-5 w-20 -translate-x-1/2 -rotate-6 bg-[#dac798]/80" />
+        <span className="relative block aspect-[6/5] bg-[#282828]">
+          <Image {...photos[index]} fill sizes="192px" className="object-contain" />
+        </span>
+        <span className="block pt-2 text-xs">↻ shuffle</span>
       </button>
-    </div>
+      <figcaption className="mt-4 text-xs">
+        <span id="photo-description" aria-live="polite" className="sr-only">{photos[index].alt}</span>
+        <Link href="/images" prefetch={false} className="link-dashed text-accent">open image shelf →</Link>
+      </figcaption>
+    </figure>
   );
-};
-
-export default RandomImage;
+}
