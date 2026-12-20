@@ -587,3 +587,14 @@ button:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+button.wizard,
+button.wizard:active {
+  background: transparent;
+  box-shadow: none;
+  cursor: grab;
+}
+
+button.wizard:active {
+  cursor: grabbing;
+}

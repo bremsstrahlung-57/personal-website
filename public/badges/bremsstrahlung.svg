@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31">
+  <title>bremsstrahlung</title>
+  <path fill="#121123" d="M0 0h88v31H0z"/>
+  <path fill="#c6abff" d="M0 31V0h88v1H1v30zM6 6h2v2H6zM23 3h1v1h-1zM4 23h1v1H4zM25 25h2v2h-2z"/>
+  <circle cx="15" cy="15" r="8" fill="#9667de"/>
+  <path fill="#d5bbff" d="M9 10h11v2H9zm-2 4h16v2H7zm4 6h8v2h-8z"/>
+  <ellipse cx="15" cy="16" rx="14" ry="3.5" transform="rotate(-29 15 16)" fill="none" stroke="#ffc77a" stroke-width="1.5"/>
+  <g fill="#fff4d0" font-family="monospace" font-size="11" font-weight="bold">
+    <text x="30" y="13" letter-spacing="4">brems</text>
+    <text x="29" y="25" textLength="56" lengthAdjust="spacingAndGlyphs">strahlung</text>
+  </g>
+</svg>

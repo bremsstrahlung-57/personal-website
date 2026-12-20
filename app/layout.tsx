@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 
 import "./globals.css";
 import { GameOfLifeBackground } from "@/components/GameOfLifeBackground";
+import { Wizard } from "@/components/Wizard";
 import { CommandPalette } from "@/components/CommandPalette";
 import { CrtDisplay } from "@/components/CrtDisplay";
 import { Analytics } from "@vercel/analytics/next";
@@ -46,6 +47,7 @@ export default function RootLayout({
       >
         <GameOfLifeBackground />
         {children}
+        <Wizard />
         <CommandPalette />
         <CrtDisplay />
         <Analytics />

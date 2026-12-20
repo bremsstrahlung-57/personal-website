@@ -136,6 +136,12 @@ export function CommandPalette() {
         run: () => setPaper(!isPaperOn()),
       },
       {
+        id: "wizard",
+        label: "toggle Daemon the wizard",
+        hint: "desktop pet",
+        run: () => window.dispatchEvent(new Event("wizard:toggle")),
+      },
+      {
         id: "github",
         label: "open github",
         hint: "external",
