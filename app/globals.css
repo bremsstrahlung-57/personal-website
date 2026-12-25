@@ -598,3 +598,25 @@ button.wizard:active {
 button.wizard:active {
   cursor: grabbing;
 }
+
+/* Full-page captures paint fixed layers only over the first viewport. */
+html.capture {
+  position: relative;
+}
+
+html.capture .site-background,
+html.capture::before,
+html.capture #foot,
+html.capture .crt-display {
+  position: absolute;
+}
+
+html.capture .wizard {
+  /* fixed: keep the wizard's walking coordinates while it is hidden. */
+  visibility: hidden;
+}
+
+html.capture .button-float.fixed,
+html.capture #foot .button-float {
+  display: none;
+}

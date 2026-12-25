@@ -94,6 +94,12 @@ export function CommandPalette() {
         },
       },
       {
+        id: "capture",
+        label: "toggle full-page screenshot mode",
+        hint: "capture · Esc to exit",
+        run: () => document.documentElement.classList.toggle("capture"),
+      },
+      {
         id: "animation",
         label: "toggle background animation",
         hint: "pause resume background",
@@ -106,16 +112,16 @@ export function CommandPalette() {
         run: () => setBackgroundMode("life"),
       },
       {
-        id: "background-drift",
-        label: "use drifting particles background",
-        hint: "background animated",
-        run: () => setBackgroundMode("drift"),
+        id: "background-magnetic",
+        label: "use magnetic field background",
+        hint: "follows cursor",
+        run: () => setBackgroundMode("magnetic"),
       },
       {
-        id: "background-flow",
-        label: "use flowfield background",
+        id: "background-waves",
+        label: "use contour waves background",
         hint: "background animated",
-        run: () => setBackgroundMode("flow"),
+        run: () => setBackgroundMode("waves"),
       },
       {
         id: "background-off",
@@ -236,6 +242,9 @@ export function CommandPalette() {
         target?.isContentEditable ||
         ["INPUT", "TEXTAREA", "SELECT"].includes(target?.tagName ?? "");
 
+      if (event.key === "Escape" && !document.querySelector('[role="dialog"]')) {
+        document.documentElement.classList.remove("capture");
+      }
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         openPalette();

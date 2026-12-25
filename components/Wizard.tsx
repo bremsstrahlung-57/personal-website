@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { walkingPose } from "@/lib/wizardMotion";
 
 const messages = [
   "hail, traveller. mind the brim.",
@@ -58,6 +59,8 @@ export function Wizard() {
   const [waking, setWaking] = useState(false);
   const [hovered, setHovered] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
+  const hat = useRef<HTMLImageElement>(null);
+  const [blinking, setBlinking] = useState(false);
   const [sleeping, setSleeping] = useState(false);
   const [reduced, setReduced] = useState(false);
   const next = useRef(0);
@@ -106,9 +109,27 @@ export function Wizard() {
     return () => window.clearTimeout(timer);
   }, [visible, dragging, message, complaint, sleeping, waking]);
 
-  const roaming = visible && !reduced && !hovered && !dragging && !sleeping && !waking && !message && !complaint;
+  const idle = visible && !reduced && !dragging && !sleeping && !waking && !message && !complaint;
+  useEffect(() => {
+    if (!idle) return;
+    let timer: number;
+    function rest() {
+      setBlinking(false);
+      timer = window.setTimeout(blink, 3500 + Math.random() * 4000);
+    }
+    function blink() {
+      setBlinking(true);
+      // The nine frames in wizard_hat_blinking.gif span 1.4 seconds.
+      timer = window.setTimeout(rest, 1400);
+    }
+    rest();
+    return () => window.clearTimeout(timer);
+  }, [idle]);
+
+  const roaming = idle && !hovered;
   useEffect(() => {
     const pet = button.current;
+    const image = hat.current;
     if (!pet || !roaming) return;
     let timer: number;
     function wander() {
@@ -120,16 +141,16 @@ export function Wizard() {
         x: start.left + 32 < innerWidth / 2 ? inset : innerWidth - inset - 64,
         y: 90 + Math.random() * (innerHeight - 280),
       });
-      const duration = Math.max(2500, Math.hypot(target.x - start.left, target.y - start.top) * 12);
+      const distance = Math.hypot(target.x - start.left, target.y - start.top);
       const began = performance.now();
       function step() {
-        const t = Math.min(1, (performance.now() - began) / duration);
-        const progress = (1 - Math.cos(t * Math.PI)) / 2;
+        const { progress, lift, tilt } = walkingPose(distance, performance.now() - began);
+        if (image) image.style.transform = `translateY(-${lift}px) rotate(${tilt}deg)`;
         setPosition({
           x: start.left + (target.x - start.left) * progress,
           y: start.top + (target.y - start.top) * progress,
         });
-        timer = t < 1 ? window.setTimeout(step, 40) : window.setTimeout(wander, 4500);
+        timer = progress < 1 ? window.setTimeout(step, 40) : window.setTimeout(wander, 4500);
       }
       step();
     }
@@ -137,10 +158,12 @@ export function Wizard() {
     window.addEventListener("resize", restart);
     function restart() {
       window.clearTimeout(timer);
+      if (image) image.style.transform = "";
       timer = window.setTimeout(wander, 6000);
     }
     return () => {
       window.clearTimeout(timer);
+      if (image) image.style.transform = "";
       window.removeEventListener("resize", restart);
     };
   }, [roaming]);
@@ -148,7 +171,8 @@ export function Wizard() {
   if (!visible) return null;
 
   const sprite = complaint ? "hat_not_happy.png" : reduced ? "hat.png" : dragging ? "hat_dragged.gif"
-    : message ? "hat_talking.gif" : sleeping ? "hat_sleeping.gif" : "hat_blinking.gif";
+    : message ? "hat_talking.gif" : sleeping ? "hat_sleeping.gif"
+    : blinking || waking ? "hat_blinking.gif" : "hat.png";
 
   return (
     <button
@@ -211,6 +235,7 @@ export function Wizard() {
       }}
     >
       <Image
+        ref={hat}
         src={`/wizard/wizard_${sprite}`}
         alt=""
         unoptimized
